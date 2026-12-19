@@ -61,7 +61,7 @@ The reservation workflow stores requests and confirmed room allocations in Postg
 1. Provision a PostgreSQL database and set DATABASE_URL.
 2. Set DATABASE_SSL=true for a managed database that requires SSL. For a CA-verified connection, set DATABASE_SSL_CA to the provider CA certificate.
 3. Copy .env.example to .env.local and configure the server-side secrets.
-4. Install dependencies and run the schema migration:
+4. Install dependencies and run the schema migration from the project root (the command reads DATABASE_URL from .env.local):
 
     npm install
     npm run db:migrate:reservations

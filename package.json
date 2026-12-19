@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "db:migrate:reservations": "node scripts/migrate-reservations.mjs"
+    "db:migrate:reservations": "node --env-file=.env.local scripts/migrate-reservations.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
