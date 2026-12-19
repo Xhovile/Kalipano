@@ -1,0 +1,178 @@
+import { NextResponse } from "next/server";
+import { getDbPool, withTransaction } from "@/lib/db";
+import { hasValidAdminSession, isSameOriginRequest } from "@/modules/reservations/admin-session";
+import {
+  RESERVATION_STATUSES,
+  ROOM_INVENTORY,
+  parseRoomType,
+  type AssignedRoomType,
+  type ReservationStatus
+} from "@/modules/reservations/reservation.types";
+
+export const runtime = "nodejs";
+
+const ALLOWED_TRANSITIONS: Record<ReservationStatus, ReservationStatus[]> = {
+  pending: ["contacted", "confirmed", "declined", "cancelled"],
+  contacted: ["confirmed", "declined", "cancelled"],
+  confirmed: ["cancelled"],
+  declined: [],
+  cancelled: []
+};
+
+function jsonError(message: string, status: number) {
+  return NextResponse.json({ error: message }, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+export async function GET(request: Request) {
+  if (!hasValidAdminSession(request)) return jsonError("Authentication required.", 401);
+
+  try {
+    const url = new URL(request.url);
+    const requestedStatus = url.searchParams.get("status") || "all";
+    const status = requestedStatus === "all" || RESERVATION_STATUSES.includes(requestedStatus as ReservationStatus)
+      ? requestedStatus
+      : "all";
+    const pool = getDbPool();
+
+    const [reservations, counts] = await Promise.all([
+      status === "all"
+        ? pool.query(
+            "SELECT id, reference_code, guest_name, guest_email, guest_phone, check_in, check_out, " +
+            "guest_count, requested_room_type, assigned_room_type, special_requests, status, admin_notes, " +
+            "notification_status, created_at, updated_at FROM reservation_requests " +
+            "ORDER BY created_at DESC LIMIT 200"
+          )
+        : pool.query(
+            "SELECT id, reference_code, guest_name, guest_email, guest_phone, check_in, check_out, " +
+            "guest_count, requested_room_type, assigned_room_type, special_requests, status, admin_notes, " +
+            "notification_status, created_at, updated_at FROM reservation_requests WHERE status = $1 " +
+            "ORDER BY created_at DESC LIMIT 200",
+            [status]
+          ),
+      pool.query("SELECT status, COUNT(*)::int AS count FROM reservation_requests GROUP BY status")
+    ]);
+
+    return NextResponse.json({
+      reservations: reservations.rows,
+      counts: Object.fromEntries(counts.rows.map((row) => [row.status, row.count])),
+      totalReturned: reservations.rows.length
+    }, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    console.error("Admin reservation list failed:", error instanceof Error ? error.message : error);
+    return jsonError("Reservations could not be loaded. Check the database connection.", 503);
+  }
+}
+
+export async function PATCH(request: Request) {
+  if (!hasValidAdminSession(request)) return jsonError("Authentication required.", 401);
+  if (!isSameOriginRequest(request)) return jsonError("Invalid request origin.", 403);
+
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json() as Record<string, unknown>;
+  } catch {
+    return jsonError("Invalid update request.", 400);
+  }
+
+  const id = typeof body.id === "string" ? body.id : "";
+  const nextStatus = typeof body.status === "string" ? body.status as ReservationStatus : null;
+  const adminNotes = typeof body.adminNotes === "string" ? body.adminNotes.trim() : undefined;
+  const suppliedRoomType = body.assignedRoomType === undefined ? null : parseRoomType(body.assignedRoomType);
+
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return jsonError("Invalid reservation record.", 400);
+  if (!nextStatus || !RESERVATION_STATUSES.includes(nextStatus)) return jsonError("Select a valid reservation status.", 400);
+  if (adminNotes !== undefined && adminNotes.length > 3000) return jsonError("Internal notes must be 3,000 characters or fewer.", 400);
+  if (body.assignedRoomType !== undefined && (!suppliedRoomType || suppliedRoomType === "any")) {
+    return jsonError("Select a specific room category.", 400);
+  }
+
+  try {
+    const updated = await withTransaction(async (client) => {
+      const selected = await client.query(
+        "SELECT id, reference_code, requested_room_type, assigned_room_type, check_in, check_out, status " +
+        "FROM reservation_requests WHERE id = $1 FOR UPDATE",
+        [id]
+      );
+      const current = selected.rows[0];
+      if (!current) {
+        const error = new Error("Reservation not found.");
+        error.name = "NotFoundError";
+        throw error;
+      }
+
+      const currentStatus = current.status as ReservationStatus;
+      if (nextStatus !== currentStatus && !ALLOWED_TRANSITIONS[currentStatus].includes(nextStatus)) {
+        const error = new Error("This status change is not allowed.");
+        error.name = "InvalidTransitionError";
+        throw error;
+      }
+
+      let assignedRoomType = current.assigned_room_type as AssignedRoomType | null;
+
+      if (nextStatus === "confirmed") {
+        const chosen = suppliedRoomType && suppliedRoomType !== "any"
+          ? suppliedRoomType
+          : current.requested_room_type === "any"
+            ? null
+            : current.requested_room_type;
+
+        if (!chosen) {
+          const error = new Error("Choose the room category to assign before confirming this reservation.");
+          error.name = "RoomAssignmentRequiredError";
+          throw error;
+        }
+
+        assignedRoomType = chosen as AssignedRoomType;
+        await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", ["kalipano-room-inventory:" + assignedRoomType]);
+
+        const capacity = ROOM_INVENTORY[assignedRoomType];
+        const availability = await client.query(
+          "SELECT EXISTS (" +
+          "SELECT 1 FROM generate_series($1::date, ($2::date - 1), INTERVAL '1 day') AS stay(night) " +
+          "WHERE (SELECT COUNT(*) FROM reservation_requests existing " +
+          "WHERE existing.assigned_room_type = $3 AND existing.status = 'confirmed' " +
+          "AND existing.id <> $4 AND existing.check_in <= stay.night::date " +
+          "AND existing.check_out > stay.night::date) >= $5" +
+          ") AS full",
+          [current.check_in, current.check_out, assignedRoomType, id, capacity]
+        );
+
+        if (availability.rows[0]?.full) {
+          const error = new Error("There is not enough confirmed room inventory for those dates and that room category.");
+          error.name = "InventoryUnavailableError";
+          throw error;
+        }
+      }
+
+      const update = await client.query(
+        "UPDATE reservation_requests SET status = $2, " +
+        "assigned_room_type = CASE WHEN $2 = 'confirmed' THEN $3 ELSE assigned_room_type END, " +
+        "admin_notes = COALESCE($4, admin_notes), updated_at = NOW() " +
+        "WHERE id = $1 RETURNING id, reference_code, guest_name, guest_email, guest_phone, " +
+        "check_in, check_out, guest_count, requested_room_type, assigned_room_type, special_requests, " +
+        "status, admin_notes, notification_status, created_at, updated_at",
+        [id, nextStatus, assignedRoomType, adminNotes ?? null]
+      );
+
+      if (nextStatus !== currentStatus) {
+        await client.query(
+          "INSERT INTO reservation_events (reservation_id, previous_status, new_status, actor, note) VALUES ($1,$2,$3,'admin',$4)",
+          [id, currentStatus, nextStatus, adminNotes ?? null]
+        );
+      }
+
+      return update.rows[0];
+    });
+
+    return NextResponse.json({ reservation: updated }, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    const name = error instanceof Error ? error.name : "";
+    const message = error instanceof Error ? error.message : "Reservation could not be updated.";
+    if (name === "NotFoundError") return jsonError(message, 404);
+    if (name === "InvalidTransitionError" || name === "RoomAssignmentRequiredError" || name === "InventoryUnavailableError") {
+      return jsonError(message, 409);
+    }
+    console.error("Admin reservation update failed:", message);
+    return jsonError("Reservation could not be updated. Check the database connection.", 503);
+  }
+}
