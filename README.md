@@ -52,3 +52,23 @@ https://www.autoyas.com/MW/Unknown/115155081572525/Kalipano-Hotel
 Guest-room photographs are currently referenced from the Kalipano Country Hotel photo listings on Trip.com and tiket.com. Confirm usage permissions and replace with hotel-owned photography where available:
 https://us.trip.com/hotels/dowa-1-hotel-detail-108744878/kalipano-country-hotel/
 https://www.tiket.com/en-us/hotel/malawi/kalipano-country-hotel-605001685153028143
+
+
+## Reservation management setup
+
+The reservation workflow stores requests and confirmed room allocations in PostgreSQL.
+
+1. Provision a PostgreSQL database and set DATABASE_URL.
+2. Configure DATABASE_SSL=true for an SSL database. For a CA-verified connection, set DATABASE_SSL_CA to the provider CA certificate.
+3. Copy .env.example to .env.local and configure the server-side secrets.
+4. Install dependencies and run the schema migration:
+
+    npm install
+    npm run db:migrate:reservations
+    npm run dev
+
+The hotel administrator opens /admin/reservations. Set a strong RESERVATIONS_ADMIN_PASSWORD and an independent ADMIN_SESSION_SECRET of at least 32 characters. Keep both server-side; never expose them through NEXT_PUBLIC variables.
+
+For email delivery, configure the SMTP variables. SMTP_FROM must be an address authorised by the email provider. Reservation records are still stored when SMTP is not configured, and the admin screen displays the notification state.
+
+A guest submission is a pending request, not a confirmed booking. The hotel team must review it, assign a room category and confirm it. The confirmation operation checks room inventory across every night of the requested stay under a PostgreSQL transaction lock.
