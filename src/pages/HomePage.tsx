@@ -10,5 +10,5 @@ import LocationSection from "@/components/home/LocationSection";
 import ReservationSection from "@/components/reservations/ReservationSection";
 
 export default function HomePage() {
-  return <><SiteHeader /><main><HeroSection /><IntroSection /><AccommodationSection /><ExperiencesSection /><DiningSection /><MeetingsSection /><LocationSection /><ReservationSection /></main><SiteFooter /></>;
+  return <><SiteHeader /><main id="top"><HeroSection /><IntroSection /><AccommodationSection /><ExperiencesSection /><DiningSection /><MeetingsSection /><LocationSection /><ReservationSection /></main><SiteFooter /></>;
 }
