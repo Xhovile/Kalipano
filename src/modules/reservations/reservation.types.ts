@@ -28,6 +28,7 @@ export type ReservationEnquiry = {
   email: string;
   phone?: string;
   message?: string;
+  privacyConsent: boolean;
 };
 
 export const ROOM_INVENTORY: Record<AssignedRoomType, number> = {
