@@ -6,7 +6,7 @@ export default function RoomCard({ room }: { room: Room }) {
     <article className="room-card">
       <div className="room-image-wrap">
         <img src={room.image} alt={"Guest room at Kalipano Hotel"} />
-        <span className="room-index">{room.inventory} ROOMS</span>
+        <span className="room-index">{room.inventory} {room.inventory === 1 ? "ROOM" : "ROOMS"}</span>
       </div>
       <div className="room-card-info">
         <div>

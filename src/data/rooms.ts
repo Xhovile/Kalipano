@@ -37,9 +37,9 @@ export const rooms: Room[] = [
   },
   {
     slug: "special-assistance-room",
-    name: "Special Needs Room",
+    name: "Special Assistance Room",
     eyebrow: "THOUGHTFUL ACCOMMODATION",
-    shortDescription: "A dedicated room category for guests who require additional assistance.",
+    shortDescription: "A dedicated room category for guests who may require additional assistance.",
     description: "Kalipano lists one special-needs room within its 54-room accommodation offering. Contact the hotel before booking to discuss the room layout and confirm whether it meets your individual accessibility requirements.",
     inventory: 1,
     image: hotelImages.roomGallery[0],

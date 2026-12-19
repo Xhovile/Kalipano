@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Icon from "@/components/shared/Icon";
 import { getLocalDateInputValue } from "@/lib/dates";
 import { createReservationMailto } from "@/modules/reservations/reservation.service";
@@ -12,6 +12,12 @@ export default function ReservationForm() {
   const [departure, setDeparture] = useState("");
   const [guests, setGuests] = useState("2");
   const [roomPreference, setRoomPreference] = useState("Any room");
+
+  useEffect(() => {
+    const requestedRoom = new URLSearchParams(window.location.search).get("room");
+    const supportedRooms = ["Any room", "Deluxe Room", "Suite", "Special Assistance Room"];
+    if (requestedRoom && supportedRooms.includes(requestedRoom)) setRoomPreference(requestedRoom);
+  }, []);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -104,7 +110,7 @@ export default function ReservationForm() {
             <select value={roomPreference} onChange={(event) => setRoomPreference(event.target.value)}>
               <option>Any room</option>
               <option>Deluxe Room</option>
-              <option>Suite</option><option>Special Needs Room</option>
+              <option>Suite</option><option>Special Assistance Room</option>
             </select>
           </div>
         </label>
