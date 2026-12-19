@@ -1,5 +1,6 @@
 import InteriorPage from "@/components/shared/InteriorPage";
 import RoomCard from "@/components/rooms/RoomCard";
+import RoomGallery from "@/components/rooms/RoomGallery";
 import { rooms } from "@/data/rooms";
 import { hotel } from "@/data/hotel";
 
@@ -28,5 +29,3 @@ export default function RoomsPage() {
     </InteriorPage>
   );
 }
-
-import RoomGallery from "@/components/rooms/RoomGallery";
