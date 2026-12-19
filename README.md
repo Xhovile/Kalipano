@@ -42,4 +42,4 @@ The reservation enquiry form prepares an email addressed to Sunbird Central Rese
 
 Update hotel details and imagery in `src/data/hotel.ts`, accommodation in `src/data/rooms.ts`, and experiences in `src/data/experiences.ts`.
 
-Replace temporary image references with hotel-approved image assets before production.
+Accommodation categories and room inventory are maintained in `src/data/rooms.ts`. Property details and image references are maintained in `src/data/hotel.ts`.

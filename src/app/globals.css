@@ -1587,6 +1587,34 @@ img {
 
   
 
+
+  .experience-grid { grid-template-columns: 1fr; gap: 14px; }
+  .experience-card { height: 340px; }
+  .dining-section { grid-template-columns: 1fr; gap: 42px; padding-top: 80px; padding-bottom: 82px; }
+  .dining-image { height: 300px; margin-left: 9px; margin-right: 9px; }
+  .meetings-section { padding: 48px 0; }
+  .meetings-inner { grid-template-columns: 52px 1fr; gap: 20px 16px; }
+  .meeting-icon { width: 51px; height: 51px; }
+  .meeting-copy h2 { font-size: 25px; }
+  .meeting-copy p { font-size: 10px; }
+  .meetings-inner > .button { grid-column: 1 / -1; justify-self: start; margin-top: 5px; }
+  .location-section { grid-template-columns: 1fr; gap: 32px; padding-top: 80px; padding-bottom: 84px; }
+  .location-image { height: 260px; margin-right: 8px; }
+  .location-distance { right: -8px; bottom: 15px; }
+  .reservation-section { padding: 78px 0 80px; }
+  .reservation-inner { grid-template-columns: 1fr; gap: 34px; }
+  .reservation-copy h2 { font-size: 55px; }
+  .reservation-copy > p { font-size: 12px; }
+  .reservation-promise { margin-top: 23px; }
+  .reservation-panel { min-height: 0; padding: 27px 20px 25px; }
+  .form-grid--two { grid-template-columns: 1fr; gap: 14px; }
+  .reservation-form { gap: 15px; }
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 35px 22px; padding-top: 49px; padding-bottom: 42px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-bottom { min-height: 78px; flex-wrap: wrap; justify-content: space-between; gap: 5px 16px; padding: 17px 0; }
+  .footer-bottom span:nth-child(2) { display: none; }
+}
+
 @media (max-width: 380px) {
   .page-width,
   .header-inner {
@@ -1658,4 +1686,41 @@ img {
   .gallery-grid img { height:155px; }
   .contact-method { align-items:flex-start; flex-direction:column; }
   .reservation-page-form { padding:24px 17px; }
+}
+
+
+/* Accommodation */
+.room-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.room-card-rate { display:block; margin-top:10px; color:var(--pine); font-size:11px; font-weight:700; }
+.room-inventory-intro { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:0 0 25px; padding:15px 19px; background:#efeee6; color:var(--pine); font-size:12px; }
+.room-inventory-intro a { display:inline-flex; gap:10px; color:var(--pine); font-weight:700; }
+.room-gallery-section { margin-top:82px; }
+.room-gallery-heading { margin-bottom:22px; }
+.room-gallery-heading h2,.room-detail-gallery-note h2 { margin:9px 0; color:var(--pine); font:500 clamp(30px,4vw,42px)/1.15 var(--serif); }
+.room-gallery-heading p,.room-detail-gallery-note p { color:var(--muted); font-size:13px; }
+.room-gallery { display:grid; grid-template-columns:1.4fr 1fr; gap:14px; }
+.room-gallery-main { position:relative; min-height:390px; overflow:hidden; background:#ddd; }
+.room-gallery-main img { width:100%; height:100%; min-height:390px; object-fit:cover; }
+.room-gallery-thumbs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.room-gallery-thumbs button { position:relative; min-height:185px; padding:0; border:2px solid transparent; background:#ddd; cursor:pointer; overflow:hidden; }
+.room-gallery-thumbs button[aria-pressed="true"] { border-color:var(--gold); }
+.room-gallery-thumbs img { width:100%; height:100%; min-height:185px; object-fit:cover; }
+.room-detail-media .room-gallery { grid-template-columns:1fr; }
+.room-detail-media .room-gallery-main,.room-detail-media .room-gallery-main img { min-height:365px; }
+.room-detail-media .room-gallery-thumbs button,.room-detail-media .room-gallery-thumbs img { min-height:125px; }
+.room-detail-facts { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:25px 0; }
+.room-detail-facts div { display:flex; flex-direction:column; padding:15px; background:#efeee6; }
+.room-detail-facts strong { color:var(--pine); font:500 27px var(--serif); }
+.room-detail-facts span { color:var(--muted); font-size:10px; }
+.room-detail-gallery-note { margin-top:75px; padding-top:35px; border-top:1px solid var(--line); }
+@media (max-width: 1050px) { .room-grid--three { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width: 760px) {
+  .room-grid--three { grid-template-columns:1fr; }
+  .room-gallery-section { margin-top:55px; }
+  .room-inventory-intro { align-items:flex-start; flex-direction:column; }
+  .room-gallery { grid-template-columns:1fr; }
+  .room-gallery-main,.room-gallery-main img { min-height:280px; }
+  .room-gallery-thumbs { gap:8px; }
+  .room-gallery-thumbs button,.room-gallery-thumbs img { min-height:110px; }
+  .room-detail-media .room-gallery-main,.room-detail-media .room-gallery-main img { min-height:270px; }
 }

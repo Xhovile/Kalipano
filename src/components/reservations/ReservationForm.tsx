@@ -104,7 +104,7 @@ export default function ReservationForm() {
             <select value={roomPreference} onChange={(event) => setRoomPreference(event.target.value)}>
               <option>Any room</option>
               <option>Deluxe Room</option>
-              <option>Suite</option>
+              <option>Suite</option><option>Special Needs Room</option>
             </select>
           </div>
         </label>
