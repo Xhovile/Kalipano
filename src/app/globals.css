@@ -1813,3 +1813,5 @@ img {
   .reservation-admin-edit .button { width:100%; }
   .reservation-admin-login-card { padding:25px 20px; }
 }
+
+.reservation-admin-edit input[type="number"] { min-height:40px; padding:8px 10px; border:1px solid #dedbd0; background:#fffefa; color:var(--ink); font:inherit; font-size:12px; }

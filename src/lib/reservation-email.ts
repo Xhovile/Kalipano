@@ -104,6 +104,7 @@ export type ReservationStatusNotice = {
   checkOut: string;
   status: "confirmed" | "declined" | "cancelled";
   assignedRoomType?: "deluxe_room" | "suite" | "special_assistance_room";
+  assignedRoomCount?: number;
 };
 
 export async function sendReservationStatusNotification(
@@ -149,6 +150,7 @@ export async function sendReservationStatusNotification(
         "Reservation reference: " + reservation.referenceCode,
         "Dates: " + dates,
         "Room category: " + roomLabel,
+        "Rooms allocated: " + (reservation.assignedRoomCount || 1),
         "",
         reservation.status === "confirmed"
           ? "Please keep this reference for your stay. Contact Sunbird Central Reservations on 4424 if you need assistance."

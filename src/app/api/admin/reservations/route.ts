@@ -34,22 +34,14 @@ export async function GET(request: Request) {
       ? requestedStatus
       : "all";
     const pool = getDbPool();
+    const select = "SELECT id, reference_code, guest_name, guest_email, guest_phone, check_in, check_out, " +
+      "guest_count, requested_room_type, assigned_room_type, assigned_room_count, special_requests, status, admin_notes, " +
+      "notification_status, created_at, updated_at FROM reservation_requests ";
 
     const [reservations, counts] = await Promise.all([
       status === "all"
-        ? pool.query(
-            "SELECT id, reference_code, guest_name, guest_email, guest_phone, check_in, check_out, " +
-            "guest_count, requested_room_type, assigned_room_type, special_requests, status, admin_notes, " +
-            "notification_status, created_at, updated_at FROM reservation_requests " +
-            "ORDER BY created_at DESC LIMIT 200"
-          )
-        : pool.query(
-            "SELECT id, reference_code, guest_name, guest_email, guest_phone, check_in, check_out, " +
-            "guest_count, requested_room_type, assigned_room_type, special_requests, status, admin_notes, " +
-            "notification_status, created_at, updated_at FROM reservation_requests WHERE status = $1 " +
-            "ORDER BY created_at DESC LIMIT 200",
-            [status]
-          ),
+        ? pool.query(select + "ORDER BY created_at DESC LIMIT 200")
+        : pool.query(select + "WHERE status = $1 ORDER BY created_at DESC LIMIT 200", [status]),
       pool.query("SELECT status, COUNT(*)::int AS count FROM reservation_requests GROUP BY status")
     ]);
 
@@ -83,18 +75,29 @@ export async function PATCH(request: Request) {
   const nextStatus = typeof body.status === "string" ? body.status as ReservationStatus : null;
   const adminNotes = typeof body.adminNotes === "string" ? body.adminNotes.trim() : undefined;
   const suppliedRoomType = body.assignedRoomType === undefined ? null : parseRoomType(body.assignedRoomType);
+  const suppliedRoomCount = body.assignedRoomCount === undefined ? null : Number(body.assignedRoomCount);
 
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) return jsonError("Invalid reservation record.", 400);
-  if (!nextStatus || !RESERVATION_STATUSES.includes(nextStatus)) return jsonError("Select a valid reservation status.", 400);
-  if (adminNotes !== undefined && adminNotes.length > 3000) return jsonError("Internal notes must be 3,000 characters or fewer.", 400);
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
+    return jsonError("Invalid reservation record.", 400);
+  }
+  if (!nextStatus || !RESERVATION_STATUSES.includes(nextStatus)) {
+    return jsonError("Select a valid reservation status.", 400);
+  }
+  if (adminNotes !== undefined && adminNotes.length > 3000) {
+    return jsonError("Internal notes must be 3,000 characters or fewer.", 400);
+  }
   if (body.assignedRoomType !== undefined && (!suppliedRoomType || suppliedRoomType === "any")) {
     return jsonError("Select a specific room category.", 400);
+  }
+  if (body.assignedRoomCount !== undefined &&
+      (!Number.isInteger(suppliedRoomCount) || (suppliedRoomCount as number) < 1 || (suppliedRoomCount as number) > 10)) {
+    return jsonError("Allocate between 1 and 10 rooms.", 400);
   }
 
   try {
     const transactionResult = await withTransaction(async (client) => {
       const selected = await client.query(
-        "SELECT id, reference_code, requested_room_type, assigned_room_type, check_in, check_out, status " +
+        "SELECT id, reference_code, requested_room_type, assigned_room_type, assigned_room_count, check_in, check_out, status " +
         "FROM reservation_requests WHERE id = $1 FOR UPDATE",
         [id]
       );
@@ -113,37 +116,38 @@ export async function PATCH(request: Request) {
       }
 
       let assignedRoomType = current.assigned_room_type as AssignedRoomType | null;
+      let assignedRoomCount = Number(current.assigned_room_count || 1);
 
       if (nextStatus === "confirmed") {
-        const chosen = suppliedRoomType && suppliedRoomType !== "any"
+        const chosenType = suppliedRoomType && suppliedRoomType !== "any"
           ? suppliedRoomType
           : current.requested_room_type === "any"
             ? null
             : current.requested_room_type;
-
-        if (!chosen) {
+        if (!chosenType) {
           const error = new Error("Choose the room category to assign before confirming this reservation.");
           error.name = "RoomAssignmentRequiredError";
           throw error;
         }
 
-        assignedRoomType = chosen as AssignedRoomType;
+        assignedRoomType = chosenType as AssignedRoomType;
+        assignedRoomCount = suppliedRoomCount ?? assignedRoomCount;
         await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", ["kalipano-room-inventory:" + assignedRoomType]);
 
         const capacity = ROOM_INVENTORY[assignedRoomType];
         const availability = await client.query(
           "SELECT EXISTS (" +
           "SELECT 1 FROM generate_series($1::date, ($2::date - 1), INTERVAL '1 day') AS stay(night) " +
-          "WHERE (SELECT COUNT(*) FROM reservation_requests existing " +
+          "WHERE (SELECT COALESCE(SUM(existing.assigned_room_count), 0) FROM reservation_requests existing " +
           "WHERE existing.assigned_room_type = $3 AND existing.status = 'confirmed' " +
           "AND existing.id <> $4 AND existing.check_in <= stay.night::date " +
-          "AND existing.check_out > stay.night::date) >= $5" +
+          "AND existing.check_out > stay.night::date) + $6 > $5" +
           ") AS full",
-          [current.check_in, current.check_out, assignedRoomType, id, capacity]
+          [current.check_in, current.check_out, assignedRoomType, id, capacity, assignedRoomCount]
         );
 
         if (availability.rows[0]?.full) {
-          const error = new Error("There is not enough confirmed room inventory for those dates and that room category.");
+          const error = new Error("There are not enough rooms available for those dates and that allocation.");
           error.name = "InventoryUnavailableError";
           throw error;
         }
@@ -152,17 +156,25 @@ export async function PATCH(request: Request) {
       const update = await client.query(
         "UPDATE reservation_requests SET status = $2, " +
         "assigned_room_type = CASE WHEN $2 = 'confirmed' THEN $3 ELSE assigned_room_type END, " +
-        "admin_notes = COALESCE($4, admin_notes), updated_at = NOW() " +
+        "assigned_room_count = CASE WHEN $2 = 'confirmed' THEN $4 ELSE assigned_room_count END, " +
+        "admin_notes = COALESCE($5, admin_notes), updated_at = NOW() " +
         "WHERE id = $1 RETURNING id, reference_code, guest_name, guest_email, guest_phone, " +
-        "check_in, check_out, guest_count, requested_room_type, assigned_room_type, special_requests, " +
+        "check_in, check_out, guest_count, requested_room_type, assigned_room_type, assigned_room_count, special_requests, " +
         "status, admin_notes, notification_status, created_at, updated_at",
-        [id, nextStatus, assignedRoomType, adminNotes ?? null]
+        [id, nextStatus, assignedRoomType, assignedRoomCount, adminNotes ?? null]
       );
 
-      if (nextStatus !== currentStatus) {
+      const allocationChanged = nextStatus === "confirmed" &&
+        (assignedRoomType !== current.assigned_room_type ||
+         assignedRoomCount !== Number(current.assigned_room_count || 1));
+      if (nextStatus !== currentStatus || allocationChanged) {
+        const eventNote = adminNotes ?? (allocationChanged
+          ? "Room allocation updated: " + assignedRoomCount + " " +
+            (assignedRoomCount === 1 ? "room" : "rooms") + " — " + assignedRoomType
+          : null);
         await client.query(
           "INSERT INTO reservation_events (reservation_id, previous_status, new_status, actor, note) VALUES ($1,$2,$3,'admin',$4)",
-          [id, currentStatus, nextStatus, adminNotes ?? null]
+          [id, currentStatus, nextStatus, eventNote]
         );
       }
 
@@ -179,7 +191,8 @@ export async function PATCH(request: Request) {
         checkIn: String(updated.check_in).slice(0, 10),
         checkOut: String(updated.check_out).slice(0, 10),
         status: nextStatus,
-        assignedRoomType: updated.assigned_room_type
+        assignedRoomType: updated.assigned_room_type,
+        assignedRoomCount: Number(updated.assigned_room_count || 1)
       });
       try {
         await getDbPool().query(

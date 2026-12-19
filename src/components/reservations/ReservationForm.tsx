@@ -73,7 +73,7 @@ export default function ReservationForm() {
         arrival,
         departure,
         roomPreference,
-        guests: guests === "5+" ? 5 : Number(guests)
+        guests: Number(guests)
       });
       idempotencyKey.current = null;
     } catch (error) {
@@ -110,7 +110,7 @@ export default function ReservationForm() {
         <label><span>Check-out date</span><div className="input-with-icon"><Icon name="calendar" size={17} /><input required type="date" min={arrival || getLocalDateInputValue()} value={departure} onChange={(event) => setDeparture(event.target.value)} /></div></label>
       </div>
       <div className="form-grid form-grid--two">
-        <label><span>Guests</span><div className="input-with-icon"><Icon name="people" size={17} /><select value={guests} onChange={(event) => setGuests(event.target.value)}><option value="1">1 adult</option><option value="2">2 adults</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5+">5 or more guests</option></select></div></label>
+        <label><span>Guests</span><div className="input-with-icon"><Icon name="people" size={17} /><select value={guests} onChange={(event) => setGuests(event.target.value)}><option value="1">1 adult</option><option value="2">2 adults</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option><option value="10">10 guests</option></select></div></label>
         <label><span>Room preference</span><div className="input-with-icon"><Icon name="bed" size={17} /><select value={roomPreference} onChange={(event) => setRoomPreference(parseRoomType(event.target.value) || "any")}><option value="any">Any room</option><option value="deluxe_room">Deluxe Room</option><option value="suite">Suite</option><option value="special_assistance_room">Special Assistance Room</option></select></div></label>
       </div>
       <div className="form-divider" />

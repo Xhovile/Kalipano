@@ -14,6 +14,7 @@ type ReservationRecord = {
   guest_count: number;
   requested_room_type: RequestedRoomType;
   assigned_room_type: AssignedRoomType | null;
+  assigned_room_count: number;
   special_requests: string | null;
   status: ReservationStatus;
   admin_notes: string | null;
@@ -158,6 +159,7 @@ function ReservationCard({ reservation, onSaved }: { reservation: ReservationRec
   const [roomType, setRoomType] = useState<AssignedRoomType | "">(
     reservation.assigned_room_type || (reservation.requested_room_type === "any" ? "" : reservation.requested_room_type)
   );
+  const [roomCount, setRoomCount] = useState(String(reservation.assigned_room_count || 1));
   const [notes, setNotes] = useState(reservation.admin_notes || "");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -173,6 +175,7 @@ function ReservationCard({ reservation, onSaved }: { reservation: ReservationRec
           id: reservation.id,
           status,
           assignedRoomType: status === "confirmed" ? roomType : undefined,
+          assignedRoomCount: status === "confirmed" ? Number(roomCount) : undefined,
           adminNotes: notes
         })
       });
@@ -205,7 +208,7 @@ function ReservationCard({ reservation, onSaved }: { reservation: ReservationRec
             <div><span>Email</span><a href={"mailto:" + reservation.guest_email}>{reservation.guest_email}</a></div>
             <div><span>Phone</span>{reservation.guest_phone || "Not provided"}</div>
             <div><span>Requested room</span>{ROOM_TYPE_LABELS[reservation.requested_room_type]}</div>
-            <div><span>Assigned room</span>{reservation.assigned_room_type ? ROOM_TYPE_LABELS[reservation.assigned_room_type] : "Not assigned"}</div>
+            <div><span>Assigned rooms</span>{reservation.assigned_room_type ? ROOM_TYPE_LABELS[reservation.assigned_room_type] + " × " + (reservation.assigned_room_count || 1) : "Not assigned"}</div>
             <div><span>Email status</span>{reservation.notification_status.replace("_", " ")}</div>
             <div><span>Received</span>{new Date(reservation.created_at).toLocaleString("en-MW")}</div>
           </div>
@@ -230,11 +233,17 @@ function ReservationCard({ reservation, onSaved }: { reservation: ReservationRec
                   </select>
                 </label>
               ) : null}
+              {status === "confirmed" ? (
+                <label>Number of rooms
+                  <input type="number" min="1" max="10" step="1" value={roomCount}
+                    onChange={(event) => setRoomCount(event.target.value)} required />
+                </label>
+              ) : null}
               <label className="reservation-admin-notes">Internal notes
                 <textarea rows={2} maxLength={3000} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Notes for the hotel team..." />
               </label>
               {error ? <p className="form-status" role="alert">{error}</p> : null}
-              <button type="button" className="button button-green" disabled={saving || (status === "confirmed" && !roomType)} onClick={save}>
+              <button type="button" className="button button-green" disabled={saving || (status === "confirmed" && (!roomType || !/^\\d+$/.test(roomCount) || Number(roomCount) < 1 || Number(roomCount) > 10))} onClick={save}>
                 {saving ? "Saving…" : "Save reservation update"}
               </button>
             </div>
