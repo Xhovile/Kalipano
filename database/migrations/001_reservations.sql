@@ -36,14 +36,10 @@ ALTER TABLE reservation_requests ALTER COLUMN reference_code TYPE VARCHAR(32);
 ALTER TABLE reservation_requests ADD COLUMN IF NOT EXISTS privacy_consent_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
 ALTER TABLE reservation_requests ADD COLUMN IF NOT EXISTS assigned_room_count SMALLINT NOT NULL DEFAULT 1;
 
-DO $ BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'reservation_requests_assigned_room_count_check'
-  ) THEN
-    ALTER TABLE reservation_requests ADD CONSTRAINT reservation_requests_assigned_room_count_check
-      CHECK (assigned_room_count BETWEEN 1 AND 10);
-  END IF;
-END $;
+ALTER TABLE reservation_requests DROP CONSTRAINT IF EXISTS reservation_requests_assigned_room_count_check;
+ALTER TABLE reservation_requests ADD CONSTRAINT reservation_requests_assigned_room_count_check
+  CHECK (assigned_room_count BETWEEN 1 AND 10);
+
 
 CREATE INDEX IF NOT EXISTS reservation_requests_status_created_idx
   ON reservation_requests (status, created_at DESC);

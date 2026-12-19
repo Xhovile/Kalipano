@@ -243,7 +243,7 @@ function ReservationCard({ reservation, onSaved }: { reservation: ReservationRec
                 <textarea rows={2} maxLength={3000} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Notes for the hotel team..." />
               </label>
               {error ? <p className="form-status" role="alert">{error}</p> : null}
-              <button type="button" className="button button-green" disabled={saving || (status === "confirmed" && (!roomType || !/^\\d+$/.test(roomCount) || Number(roomCount) < 1 || Number(roomCount) > 10))} onClick={save}>
+              <button type="button" className="button button-green" disabled={saving || (status === "confirmed" && (!roomType || roomCount.trim() === "" || !Number.isInteger(Number(roomCount)) || Number(roomCount) < 1 || Number(roomCount) > 10))} onClick={save}>
                 {saving ? "Saving…" : "Save reservation update"}
               </button>
             </div>
