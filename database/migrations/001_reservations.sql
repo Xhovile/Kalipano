@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS reservation_requests (
     assigned_room_type IN ('deluxe_room', 'suite', 'special_assistance_room')
   ),
   special_requests VARCHAR(1500),
+  privacy_consent_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   status VARCHAR(20) NOT NULL DEFAULT 'pending' CHECK (
     status IN ('pending', 'contacted', 'confirmed', 'declined', 'cancelled')
   ),

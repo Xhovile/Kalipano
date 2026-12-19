@@ -3,7 +3,7 @@ import type { ReservationEnquiry } from "./reservation.types";
 
 export function createReservationReference(date = new Date()): string {
   const year = date.getUTCFullYear();
-  const suffix = randomBytes(3).toString("hex").toUpperCase();
+  const suffix = randomBytes(8).toString("hex").toUpperCase();
   return "KAL-" + year + "-" + suffix;
 }
 
