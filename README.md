@@ -34,6 +34,19 @@ The form is interactive for demonstration only. It does not send, store or trans
 
 Initial image references are temporary public third-party image URLs used to make the concept tangible. They are not represented as hotel-owned or cleared assets. Replace them with approved Kalipano/Sunbird photographs and obtain the necessary usage rights before public launch.
 
+Temporary visual references:
+- Resort aerial image: [Austin Madinga — Malawi Tourism Master Plan and Secondary Cities](https://www.austinmadinga.com/malawi-tourism-master-plan-secondary-cities/)
+- Room image: [Trip.com — Kalipano Country Hotel](https://us.trip.com/hotels/dowa-1-hotel-detail-108744878/kalipano-country-hotel/)
+- Dining image: [BrownPages Africa — Kalipano Hotel](https://brownpages.africa/listing/kalipano-hotel-by-sunbird/)
+- Waterside image: [Malawi Broadcasting Corporation — Official opening](https://mbc.mw/all-set-for-official-opening-of-kalipano-hotel-by-sunbird/)
+
+These links identify the public pages from which the temporary image references were found; they do not establish reuse rights.
+
+## Reference material
+
+- [Sunbird press release: management of Kalipano Resort in Dowa (5 April 2023)](https://www.sunbirdmalawi.com/press-room/posts/sunbird-tourism-plc-to-manage-kalipano-resort-in-dowa.html)
+- [Malawi Government: President Chakwera opens Kalipano Hotel (28 August 2023)](https://www.malawi.gov.mw/index.php/component/content/article/79-blog/214-president-chakwera-opens-kalipano-hotel)
+
 ## Run locally
 
 ```bash
