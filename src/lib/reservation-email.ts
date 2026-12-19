@@ -29,16 +29,16 @@ export async function sendReservationNotifications(reservation: ReservationEmail
 
   if (!host || !user || !pass || !from || !Number.isInteger(port)) return "not_configured";
 
-  try {
-    const transport = nodemailer.createTransport({
-      host,
-      port,
-      secure: process.env.SMTP_SECURE === "true",
-      auth: { user, pass },
-      connectionTimeout: 10000,
-      socketTimeout: 15000
-    });
+  const transport = nodemailer.createTransport({
+    host,
+    port,
+    secure: process.env.SMTP_SECURE === "true",
+    auth: { user, pass },
+    connectionTimeout: 10000,
+    socketTimeout: 15000
+  });
 
+  try {
     const roomLabel = ROOM_TYPE_LABELS[reservation.roomType];
     const dates = formatDate(reservation.checkIn) + " – " + formatDate(reservation.checkOut);
     const hotelTo = process.env.RESERVATIONS_NOTIFICATION_TO || hotelContact.email;
@@ -86,11 +86,12 @@ export async function sendReservationNotifications(reservation: ReservationEmail
       ].join("\n")
     });
 
-    await transport.close();
     return "sent";
   } catch (error) {
     console.error("Kalipano reservation email failed:", error instanceof Error ? error.message : error);
     return "failed";
+  } finally {
+    transport.close();
   }
 }
 

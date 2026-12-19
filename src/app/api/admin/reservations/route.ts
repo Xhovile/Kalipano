@@ -68,19 +68,23 @@ export async function PATCH(request: Request) {
   if (!hasValidAdminSession(request)) return jsonError("Authentication required.", 401);
   if (!isSameOriginRequest(request)) return jsonError("Invalid request origin.", 403);
 
-  let body: Record<string, unknown>;
+  let parsed: unknown;
   try {
-    body = await request.json() as Record<string, unknown>;
+    parsed = await request.json();
   } catch {
     return jsonError("Invalid update request.", 400);
   }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return jsonError("Invalid update request.", 400);
+  }
+  const body = parsed as Record<string, unknown>;
 
   const id = typeof body.id === "string" ? body.id : "";
   const nextStatus = typeof body.status === "string" ? body.status as ReservationStatus : null;
   const adminNotes = typeof body.adminNotes === "string" ? body.adminNotes.trim() : undefined;
   const suppliedRoomType = body.assignedRoomType === undefined ? null : parseRoomType(body.assignedRoomType);
 
-  if (!/^[0-9a-f-]{36}$/i.test(id)) return jsonError("Invalid reservation record.", 400);
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) return jsonError("Invalid reservation record.", 400);
   if (!nextStatus || !RESERVATION_STATUSES.includes(nextStatus)) return jsonError("Select a valid reservation status.", 400);
   if (adminNotes !== undefined && adminNotes.length > 3000) return jsonError("Internal notes must be 3,000 characters or fewer.", 400);
   if (body.assignedRoomType !== undefined && (!suppliedRoomType || suppliedRoomType === "any")) {

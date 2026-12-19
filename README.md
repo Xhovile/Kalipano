@@ -59,7 +59,7 @@ https://www.tiket.com/en-us/hotel/malawi/kalipano-country-hotel-6050016851530281
 The reservation workflow stores requests and confirmed room allocations in PostgreSQL.
 
 1. Provision a PostgreSQL database and set DATABASE_URL.
-2. Configure DATABASE_SSL=true for an SSL database. For a CA-verified connection, set DATABASE_SSL_CA to the provider CA certificate.
+2. Set DATABASE_SSL=true for a managed database that requires SSL. For a CA-verified connection, set DATABASE_SSL_CA to the provider CA certificate.
 3. Copy .env.example to .env.local and configure the server-side secrets.
 4. Install dependencies and run the schema migration:
 

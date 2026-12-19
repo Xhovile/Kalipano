@@ -46,7 +46,7 @@ export function validateReservationEnquiry(input: unknown): {
         : 0;
   const roomPreference = parseRoomType(value.roomPreference);
 
-  if (!/^[0-9a-f-]{36}$/i.test(idempotencyKey)) return { error: "Please refresh the page and try again." };
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idempotencyKey)) return { error: "Please refresh the page and try again." };
   if (!isRealDate(arrival) || !isRealDate(departure)) return { error: "Enter valid check-in and check-out dates." };
   if (departure <= arrival) return { error: "Your check-out date must be later than your check-in date." };
   if (arrival < getTodayInMalawi()) return { error: "Check-in date cannot be in the past." };
