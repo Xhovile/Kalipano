@@ -15,7 +15,7 @@ function sign(value: string): string {
 
 export function verifyAdminPassword(password: string): boolean {
   const configured = process.env.RESERVATIONS_ADMIN_PASSWORD;
-  if (!configured) throw new Error("RESERVATIONS_ADMIN_PASSWORD is not configured.");
+  if (!configured || configured.length < 16) throw new Error("RESERVATIONS_ADMIN_PASSWORD must contain at least 16 characters.");
   const providedBuffer = Buffer.from(password);
   const configuredBuffer = Buffer.from(configured);
   if (providedBuffer.length !== configuredBuffer.length) return false;

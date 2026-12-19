@@ -1,5 +1,3 @@
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
-
 CREATE TABLE IF NOT EXISTS reservation_requests (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   reference_code VARCHAR(24) NOT NULL UNIQUE,
