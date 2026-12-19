@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS reservation_requests (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  reference_code VARCHAR(24) NOT NULL UNIQUE,
+  reference_code VARCHAR(32) NOT NULL UNIQUE,
   idempotency_key UUID NOT NULL UNIQUE,
   guest_name VARCHAR(150) NOT NULL,
   guest_email VARCHAR(254) NOT NULL,
@@ -30,6 +30,9 @@ CREATE TABLE IF NOT EXISTS reservation_requests (
   CHECK (check_out > check_in),
   CHECK (status <> 'confirmed' OR assigned_room_type IS NOT NULL)
 );
+
+ALTER TABLE reservation_requests ALTER COLUMN reference_code TYPE VARCHAR(32);
+ALTER TABLE reservation_requests ADD COLUMN IF NOT EXISTS privacy_consent_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
 
 CREATE INDEX IF NOT EXISTS reservation_requests_status_created_idx
   ON reservation_requests (status, created_at DESC);
