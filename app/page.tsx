@@ -211,7 +211,8 @@ export default function HomePage() {
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const today = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const today = new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -444,7 +445,7 @@ export default function HomePage() {
                   <div className="form-grid form-grid--two">
                     <label>
                       <span>Check-in date</span>
-                      <div className="input-with-icon"><Icon name="calendar" size={17} /><input required type="date" min={today} value={arrival} onChange={(event) => setArrival(event.target.value)} /></div>
+                      <div className="input-with-icon"><Icon name="calendar" size={17} /><input required type="date" min={today} value={arrival} onChange={(event) => { const nextArrival = event.target.value; setArrival(nextArrival); if (departure && nextArrival >= departure) setDeparture(""); }} /></div>
                     </label>
                     <label>
                       <span>Check-out date</span>
