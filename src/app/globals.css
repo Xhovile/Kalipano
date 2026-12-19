@@ -627,11 +627,7 @@ img {
   background: var(--gold-soft);
 }
 
-.content-note {
-  margin: 18px 0 0;
-  color: #89897f;
-  font-size: 10px;
-}
+
 
 .experience-section {
   padding: 116px 0 128px;
@@ -1192,12 +1188,7 @@ img {
   margin-top: 1px;
 }
 
-.form-disclaimer {
-  margin: -9px 0 0;
-  color: #8d9088;
-  font-size: 9px;
-  text-align: center;
-}
+
 
 .request-success {
   min-height: 425px;
@@ -1594,156 +1585,7 @@ img {
     font-size: 26px;
   }
 
-  .content-note {
-    line-height: 1.6;
-  }
-
-  .section-aside-note {
-    display: none;
-  }
-
-  .experience-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .experience-card {
-    height: 340px;
-  }
-
-  .experience-card-copy h3 {
-    font-size: 26px;
-  }
-
-  .dining-section {
-    grid-template-columns: 1fr;
-    gap: 42px;
-    padding-top: 80px;
-    padding-bottom: 82px;
-  }
-
-  .dining-image {
-    height: 300px;
-    margin-left: 9px;
-    margin-right: 9px;
-  }
-
-  .image-stamp {
-    left: -9px;
-    bottom: 17px;
-  }
-
-  .meetings-section {
-    padding: 48px 0;
-  }
-
-  .meetings-inner {
-    grid-template-columns: 52px 1fr;
-    gap: 20px 16px;
-  }
-
-  .meeting-icon {
-    width: 51px;
-    height: 51px;
-  }
-
-  .meeting-copy h2 {
-    font-size: 25px;
-  }
-
-  .meeting-copy p {
-    font-size: 10px;
-  }
-
-  .meetings-inner > .button {
-    grid-column: 1 / -1;
-    justify-self: start;
-    margin-top: 5px;
-  }
-
-  .location-section {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding-top: 80px;
-    padding-bottom: 84px;
-  }
-
-  .location-image {
-    height: 260px;
-    margin-right: 8px;
-  }
-
-  .location-distance {
-    right: -8px;
-    bottom: 15px;
-  }
-
-  .reservation-section {
-    padding: 78px 0 80px;
-  }
-
-  .reservation-inner {
-    grid-template-columns: 1fr;
-    gap: 34px;
-  }
-
-  .reservation-copy h2 {
-    font-size: 55px;
-  }
-
-  .reservation-copy > p {
-    font-size: 12px;
-  }
-
-  .reservation-promise {
-    margin-top: 23px;
-  }
-
-  .reservation-panel {
-    min-height: 0;
-    padding: 27px 20px 25px;
-  }
-
-  .form-grid--two {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .reservation-form {
-    gap: 15px;
-  }
-
-  .request-success {
-    min-height: 390px;
-  }
-
-  .request-summary {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-main {
-    grid-template-columns: 1fr 1fr;
-    gap: 35px 22px;
-    padding-top: 49px;
-    padding-bottom: 42px;
-  }
-
-  .footer-brand {
-    grid-column: 1 / -1;
-  }
-
-  .footer-bottom {
-    min-height: 78px;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 5px 16px;
-    padding: 17px 0;
-  }
-
-  .footer-bottom span:nth-child(2) {
-    display: none;
-  }
-}
+  
 
 @media (max-width: 380px) {
   .page-width,
@@ -1777,4 +1619,43 @@ img {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+
+.room-card-rate { display:block; margin-top:10px; color:var(--pine); font-size:11px; font-weight:700; }
+.form-disclaimer, .form-status { margin:-4px 0 0; color:#777f76; font-size:10px; line-height:1.7; text-align:center; }
+.form-status { padding:10px 12px; background:#efeee6; text-align:left; }
+.interior-hero { padding:165px 0 84px; color:#fff; background:linear-gradient(115deg,rgba(8,39,29,.96),rgba(18,60,45,.84)),url("https://www.austinmadinga.com/storage/2024/01/Kalipano-Hotel-1024x575.jpg") center/cover; }
+.interior-hero .eyebrow { color:var(--gold-soft); }
+.interior-hero h1 { max-width:800px; margin:17px 0 12px; font:500 clamp(42px,6vw,70px)/1.08 var(--serif); letter-spacing:-.035em; }
+.interior-hero p { max-width:620px; color:rgba(255,255,255,.75); font-size:14px; line-height:1.9; }
+.interior-content { padding:72px 0 100px; }
+.contact-methods { display:grid; gap:14px; margin-top:4px; }
+.contact-method { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:17px 19px; background:var(--paper); border:1px solid var(--line); }
+.contact-method strong { color:var(--pine); }
+.contact-method a { color:var(--pine-mid); font-size:13px; font-weight:700; }
+.room-detail-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:44px; align-items:start; }
+.room-detail-image { height:430px; background:#ddd; }
+.room-detail-image img { width:100%; height:100%; object-fit:cover; }
+.room-detail-copy h2 { color:var(--pine); font:500 34px var(--serif); }
+.room-detail-copy p { color:var(--muted); font-size:13px; line-height:1.9; }
+.room-rate { margin:24px 0; padding:18px; background:#efeee6; }
+.room-rate span { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.1em; }
+.room-rate strong { display:block; margin-top:4px; color:var(--pine); font:500 22px var(--serif); }
+.gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+.gallery-grid img { width:100%; height:240px; object-fit:cover; }
+.interior-card-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.interior-panel { padding:28px; background:var(--paper); border:1px solid var(--line); }
+.interior-panel h2 { margin:0 0 10px; color:var(--pine); font:500 27px var(--serif); }
+.interior-panel p { color:var(--muted); font-size:13px; line-height:1.85; }
+.reservation-page-form { padding:36px; background:#efeee6; }
+@media (max-width:760px) {
+  .interior-hero { padding:130px 0 64px; }
+  .interior-content { padding:54px 0 75px; }
+  .room-detail-grid,.interior-card-grid { grid-template-columns:1fr; gap:20px; }
+  .room-detail-image { height:280px; }
+  .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .gallery-grid img { height:155px; }
+  .contact-method { align-items:flex-start; flex-direction:column; }
+  .reservation-page-form { padding:24px 17px; }
 }
