@@ -36,7 +36,7 @@ Open http://localhost:3000.
 
 ## Reservations
 
-The reservation enquiry form prepares an email addressed to Sunbird Central Reservations. Guests review and send the email from their email application. For immediate assistance, call 4424.
+Reservation enquiries are submitted securely to the hotel's reservation system. Guests receive a reference number, and the reservations team reviews each request before confirming availability.
 
 ## Content maintenance
 

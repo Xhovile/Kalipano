@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getDbPool, withTransaction } from "@/lib/db";
 import { hasValidAdminSession, isSameOriginRequest } from "@/modules/reservations/admin-session";
+import { sendReservationStatusNotification } from "@/lib/reservation-email";
 import {
   RESERVATION_STATUSES,
   ROOM_INVENTORY,
@@ -87,7 +88,7 @@ export async function PATCH(request: Request) {
   }
 
   try {
-    const updated = await withTransaction(async (client) => {
+    const transactionResult = await withTransaction(async (client) => {
       const selected = await client.query(
         "SELECT id, reference_code, requested_room_type, assigned_room_type, check_in, check_out, status " +
         "FROM reservation_requests WHERE id = $1 FOR UPDATE",
@@ -161,8 +162,31 @@ export async function PATCH(request: Request) {
         );
       }
 
-      return update.rows[0];
+      return { reservation: update.rows[0], previousStatus: currentStatus };
     });
+
+    const updated = transactionResult.reservation;
+    if (transactionResult.previousStatus !== nextStatus &&
+        (nextStatus === "confirmed" || nextStatus === "declined" || nextStatus === "cancelled")) {
+      const notificationStatus = await sendReservationStatusNotification({
+        referenceCode: updated.reference_code,
+        guestName: updated.guest_name,
+        guestEmail: updated.guest_email,
+        checkIn: String(updated.check_in).slice(0, 10),
+        checkOut: String(updated.check_out).slice(0, 10),
+        status: nextStatus,
+        assignedRoomType: updated.assigned_room_type
+      });
+      try {
+        await getDbPool().query(
+          "UPDATE reservation_requests SET notification_status = $2, notification_sent_at = CASE WHEN $2 = 'sent' THEN NOW() ELSE NULL END WHERE id = $1",
+          [updated.id, notificationStatus]
+        );
+        updated.notification_status = notificationStatus;
+      } catch (notificationError) {
+        console.error("Reservation status notification could not be recorded:", notificationError instanceof Error ? notificationError.message : notificationError);
+      }
+    }
 
     return NextResponse.json({ reservation: updated }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {

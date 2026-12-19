@@ -144,7 +144,7 @@ export default function ReservationAdminDashboard() {
       {!loading && data.reservations.length === 0 ? <div className="reservation-admin-empty">No reservations in this view.</div> : null}
       <div className="reservation-admin-list">
         {data.reservations.map((reservation) => (
-          <ReservationCard key={reservation.id} reservation={reservation} onSaved={reload} />
+          <ReservationCard key={reservation.id + "-" + reservation.updated_at} reservation={reservation} onSaved={reload} />
         ))}
       </div>
     </div>

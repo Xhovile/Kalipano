@@ -93,3 +93,74 @@ export async function sendReservationNotifications(reservation: ReservationEmail
     return "failed";
   }
 }
+
+
+export type ReservationStatusNotice = {
+  referenceCode: string;
+  guestName: string;
+  guestEmail: string;
+  checkIn: string;
+  checkOut: string;
+  status: "confirmed" | "declined" | "cancelled";
+  assignedRoomType?: "deluxe_room" | "suite" | "special_assistance_room";
+};
+
+export async function sendReservationStatusNotification(
+  reservation: ReservationStatusNotice
+): Promise<"sent" | "not_configured" | "failed"> {
+  const host = process.env.SMTP_HOST;
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASSWORD;
+  const from = process.env.SMTP_FROM;
+  const port = Number(process.env.SMTP_PORT || 587);
+
+  if (!host || !user || !pass || !from || !Number.isInteger(port)) return "not_configured";
+
+  const statusText = {
+    confirmed: "Your reservation has been confirmed.",
+    declined: "We are unable to accept this reservation request.",
+    cancelled: "Your reservation has been cancelled."
+  }[reservation.status];
+
+  const roomLabel = reservation.assignedRoomType
+    ? ROOM_TYPE_LABELS[reservation.assignedRoomType]
+    : "As requested";
+  const dates = formatDate(reservation.checkIn) + " – " + formatDate(reservation.checkOut);
+  const transport = nodemailer.createTransport({
+    host,
+    port,
+    secure: process.env.SMTP_SECURE === "true",
+    auth: { user, pass },
+    connectionTimeout: 10000,
+    socketTimeout: 15000
+  });
+
+  try {
+    await transport.sendMail({
+      from,
+      to: reservation.guestEmail,
+      subject: "Kalipano Hotel reservation update — " + reservation.referenceCode,
+      text: [
+        "Dear " + reservation.guestName + ",",
+        "",
+        statusText,
+        "",
+        "Reservation reference: " + reservation.referenceCode,
+        "Dates: " + dates,
+        "Room category: " + roomLabel,
+        "",
+        reservation.status === "confirmed"
+          ? "Please keep this reference for your stay. Contact Sunbird Central Reservations on 4424 if you need assistance."
+          : "For assistance or clarification, contact Sunbird Central Reservations on 4424.",
+        "",
+        "Kalipano Hotel by Sunbird"
+      ].join("\n")
+    });
+    return "sent";
+  } catch (error) {
+    console.error("Kalipano reservation status email failed:", error instanceof Error ? error.message : error);
+    return "failed";
+  } finally {
+    transport.close();
+  }
+}
