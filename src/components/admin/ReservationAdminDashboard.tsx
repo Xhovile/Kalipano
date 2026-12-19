@@ -19,6 +19,7 @@ type ReservationRecord = {
   admin_notes: string | null;
   notification_status: string;
   created_at: string;
+  updated_at: string;
 };
 
 type Data = {
