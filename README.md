@@ -11,19 +11,19 @@ Website for Kalipano Hotel by Sunbird, located in Dowa, Malawi.
 
 ## Project structure
 
-- `src/app`: route segments, layouts, metadata and global styles
-- `src/pages`: page-level composition
-- `src/components/layout`: site header, footer and brand
-- `src/components/home`: homepage sections
-- `src/components/rooms`: accommodation components
-- `src/components/reservations`: reservation enquiry interface
-- `src/components/shared`: reusable UI components
-- `src/data`: hotel, room, experience and navigation content
-- `src/modules`: feature business logic
-- `src/hooks`: reusable React hooks
-- `src/lib`: utilities and integrations
-- `src/shared`: shared constants and types
-- `src/types`: TypeScript types
+- src/app: route segments, layouts, metadata and global styles
+- src/views: page-level composition rendered by App Router routes
+- src/components/layout: site header, footer and brand
+- src/components/home: homepage sections
+- src/components/rooms: accommodation components
+- src/components/reservations: reservation enquiry interface
+- src/components/shared: reusable UI components
+- src/data: hotel, room, experience and navigation content
+- src/modules: feature business logic
+- src/hooks: reusable React hooks
+- src/lib: utilities and integrations
+- src/shared: shared constants and types
+- src/types: TypeScript types
 
 ## Run locally
 

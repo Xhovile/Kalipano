@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import RoomDetailsPage from "@/pages/RoomDetailsPage";
+import RoomDetailsPage from "@/views/RoomDetailsPage";
 import { rooms } from "@/data/rooms";
 
 export function generateStaticParams() { return rooms.map((room) => ({ slug: room.slug })); }
