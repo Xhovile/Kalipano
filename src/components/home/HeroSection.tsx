@@ -5,9 +5,10 @@ import HeroTypewriter from "@/components/shared/HeroTypewriter";
 export default function HeroSection() {
   return (
     <section className="hero" id="home" style={{ backgroundImage: "url(" + hotelImages.hero + ")" }}>
-      <div className="hero-media-slot" aria-hidden="true">
+      <div className="hero-media-slot">
         <video
           className="hero-video"
+          aria-hidden="true"
           autoPlay
           muted
           loop
@@ -18,12 +19,12 @@ export default function HeroSection() {
         >
           <source src={hotelImages.heroVideo} type="video/mp4" />
         </video>
+        <HeroTypewriter />
       </div>
       <div className="hero-shade" />
       <div className="hero-content page-width">
         <div className="hero-copy">
           <span className="hero-kicker"><span /> A COUNTRYSIDE RESORT IN DOWA, MALAWI</span>
-          <HeroTypewriter />
           <div className="hero-actions">
             <a className="button button-gold" href="/rooms">
               Discover accommodation <Icon name="arrow" size={17} />
