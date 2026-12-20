@@ -19,9 +19,9 @@ export default function SiteHeader() {
     <Brand />
     <nav className={"main-nav" + (menuOpen ? " main-nav--open" : "")} aria-label="Main navigation">
       {navigationItems.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}
-      <a className="nav-book-mobile" href="/reservations" onClick={() => setMenuOpen(false)}>Plan your stay <Icon name="arrow" size={16} /></a>
+      <a className="nav-book-mobile" href="/reservations" onClick={() => setMenuOpen(false)}>Make a reservation <Icon name="arrow" size={16} /></a>
     </nav>
-    <a className="header-cta" href="/reservations">Plan your stay <Icon name="arrow" size={16} /></a>
+    <a className="header-cta" href="/reservations">Make a reservation <Icon name="arrow" size={16} /></a>
     <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}><Icon name={menuOpen ? "close" : "menu"} size={23} /></button>
   </div></header>;
 }

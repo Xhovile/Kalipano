@@ -2930,3 +2930,240 @@ img {
     font-size: clamp(26px, 7.6vw, 31px);
   }
 }
+
+
+/* Experiences: mobile-native horizontal carousel with centred snap points.
+   Desktop remains a three-column grid. */
+.experience-heading-actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  flex: 0 0 auto;
+}
+
+.experience-heading-actions .text-link {
+  white-space: nowrap;
+  margin-bottom: 8px;
+}
+
+.experience-swipe-hint {
+  display: none;
+}
+
+/* Dining: combine the photograph and DINE & GATHER content into one
+   photographic feature card. */
+.dining-section.dining-feature {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 500px;
+  margin-top: 126px;
+  margin-bottom: 128px;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.dining-feature-shade {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 34, 25, 0.94) 0%,
+    rgba(7, 34, 25, 0.78) 46%,
+    rgba(7, 34, 25, 0.30) 100%
+  );
+}
+
+.dining-section.dining-feature .dining-copy {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 72%);
+  max-width: 720px;
+  padding: clamp(32px, 5vw, 66px);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #fff;
+}
+
+.dining-feature .dining-stamp {
+  position: absolute;
+  z-index: 1;
+  top: 34px;
+  right: 36px;
+  padding: 12px 15px;
+  border: 1px solid rgba(242, 217, 75, 0.75);
+  color: var(--gold-soft);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.dining-section.dining-feature .dining-copy .eyebrow {
+  color: var(--gold-soft);
+}
+
+.dining-section.dining-feature .dining-copy h2 {
+  color: #fff;
+  font-size: clamp(38px, 4.5vw, 56px);
+}
+
+.dining-section.dining-feature .dining-copy h2 em {
+  color: var(--gold-soft);
+}
+
+.dining-section.dining-feature .dining-copy > p {
+  max-width: 510px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13px;
+}
+
+.dining-section.dining-feature .feature-line {
+  max-width: 430px;
+  border-top-color: rgba(255, 255, 255, 0.32);
+  border-bottom-color: rgba(255, 255, 255, 0.32);
+}
+
+.dining-section.dining-feature .feature-icon {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--gold-soft);
+}
+
+.dining-section.dining-feature .feature-line strong {
+  color: #fff;
+}
+
+.dining-section.dining-feature .feature-line small {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.dining-section.dining-feature .text-link--light {
+  color: #fff;
+}
+
+.dining-section.dining-feature .text-link--light span {
+  color: var(--gold-soft);
+}
+
+@media (max-width: 760px) {
+  .experience-heading-actions {
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .experience-heading-actions .section-aside-note {
+    display: none;
+  }
+
+  .experience-heading-actions .text-link {
+    margin: 0;
+    font-size: 11px;
+  }
+
+  .experience-swipe-hint {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    margin: -7px 0 13px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+
+  .experience-swipe-hint span:last-child {
+    color: var(--gold-soft);
+    font-size: 15px;
+  }
+
+  .experience-grid {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    width: calc(100% + 38px);
+    margin-left: -19px;
+    padding: 0 8vw 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 8vw;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .experience-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .experience-grid .experience-card {
+    flex: 0 0 84vw;
+    width: 84vw;
+    max-width: 430px;
+    height: 360px;
+    margin-right: 12px;
+    border-right: 2px solid var(--gold);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .experience-grid .experience-card:last-child {
+    margin-right: 0;
+    border-right: 0;
+  }
+
+  .dining-section.dining-feature {
+    display: flex;
+    width: min(100% - 38px, 560px);
+    min-height: 500px;
+    margin: 80px auto 82px;
+    padding: 0;
+    background-position: center;
+  }
+
+  .dining-feature-shade {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 34, 25, 0.46) 0%,
+      rgba(7, 34, 25, 0.78) 48%,
+      rgba(7, 34, 25, 0.96) 100%
+    );
+  }
+
+  .dining-section.dining-feature .dining-copy {
+    width: 100%;
+    max-width: none;
+    align-self: flex-end;
+    padding: 92px 24px 30px;
+  }
+
+  .dining-section.dining-feature .dining-copy h2 {
+    font-size: clamp(34px, 8.5vw, 44px);
+  }
+
+  .dining-section.dining-feature .dining-copy > p {
+    font-size: 12px;
+  }
+
+  .dining-feature .dining-stamp {
+    top: 18px;
+    right: 18px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-grid {
+    scroll-behavior: auto;
+  }
+}

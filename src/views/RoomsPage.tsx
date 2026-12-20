@@ -13,7 +13,7 @@ export default function RoomsPage() {
     >
       <div className="room-inventory-intro">
         <span>{hotel.guestRooms} rooms across three accommodation categories</span>
-        <a href="/reservations">Plan your stay <span>↗</span></a>
+        <a href="/reservations">Make a reservation <span>↗</span></a>
       </div>
       <div className="room-grid room-grid--three">
         {rooms.map((room) => <RoomCard key={room.slug} room={room} />)}

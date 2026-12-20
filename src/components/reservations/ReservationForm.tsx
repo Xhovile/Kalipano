@@ -104,7 +104,7 @@ export default function ReservationForm() {
 
   return (
     <form className="reservation-form" onSubmit={handleSubmit}>
-      <div className="form-heading"><span className="eyebrow">RESERVATION ENQUIRY</span><h3>Plan your visit</h3></div>
+      <div className="form-heading"><span className="eyebrow">RESERVATION ENQUIRY</span><h3>Make a reservation</h3></div>
       <div className="form-grid form-grid--two">
         <label><span>Check-in date</span><div className="input-with-icon"><Icon name="calendar" size={17} /><input required type="date" min={getLocalDateInputValue()} value={arrival} onChange={(event) => { const next = event.target.value; setArrival(next); if (departure && next >= departure) setDeparture(""); }} /></div></label>
         <label><span>Check-out date</span><div className="input-with-icon"><Icon name="calendar" size={17} /><input required type="date" min={arrival || getLocalDateInputValue()} value={departure} onChange={(event) => setDeparture(event.target.value)} /></div></label>

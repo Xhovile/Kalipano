@@ -3,11 +3,13 @@ import Icon from "@/components/shared/Icon";
 
 export default function DiningSection() {
   return (
-    <section className="dining-section page-width" id="dining">
-      <div className="dining-image">
-        <img src={hotelImages.dining} alt="Dining at Kalipano Hotel" />
-        <span className="image-stamp">GOOD FOOD<br />GOOD COMPANY</span>
-      </div>
+    <section
+      className="dining-section dining-feature page-width"
+      id="dining"
+      style={{ backgroundImage: `url("${hotelImages.dining}")` }}
+    >
+      <div className="dining-feature-shade" aria-hidden="true" />
+      <span className="dining-stamp">GOOD FOOD<br />GOOD COMPANY</span>
       <div className="dining-copy dining-copy-card">
         <span className="eyebrow">DINE & GATHER</span>
         <h2>Come together<br /><em>around the table.</em></h2>
@@ -19,7 +21,7 @@ export default function DiningSection() {
             <small>Dining at the resort</small>
           </span>
         </div>
-        <a className="text-link" href="/dining">Discover dining <span>↗</span></a>
+        <a className="text-link text-link--light" href="/dining">Discover dining <span>↗</span></a>
       </div>
     </section>
   );

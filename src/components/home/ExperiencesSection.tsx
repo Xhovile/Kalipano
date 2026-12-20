@@ -14,9 +14,13 @@ export default function ExperiencesSection() {
             text="From time on the water to discovering the surrounding countryside, make space for something different."
             light
           />
-          <div className="section-aside-note">A PLACE TO<br /><em>DISCOVER</em></div>
+          <div className="experience-heading-actions">
+            <div className="section-aside-note">A PLACE TO<br /><em>DISCOVER</em></div>
+            <a className="text-link text-link--light" href="/experiences">Explore all experiences <span>↗</span></a>
+          </div>
         </div>
-        <div className="experience-grid">
+        <p className="experience-swipe-hint"><span>SWIPE TO EXPLORE</span><span aria-hidden="true">→</span></p>
+        <div className="experience-grid" role="region" aria-label="Experiences. Swipe horizontally to explore all three cards." tabIndex={0}>
           {experiences.map((item) => (
             <article className={"experience-card " + item.className} key={item.number}>
               {item.images && item.images.length > 1
