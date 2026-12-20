@@ -19,6 +19,9 @@ export const hotelImages = {
   hero: "https://www.austinmadinga.com/storage/2024/01/Kalipano-Hotel-1024x575.jpg",
   heroVideo: "https://res.cloudinary.com/lxcdemyu/video/upload/v1797754690/wvv5gkbewzkh32pwwoqt.mp4",
   fishing: ["/images/fishing-at-dam-01.webp", "/images/fishing-at-dam-02.webp"],
+  agriExcursions: ["/images/images_(23)_upscaled.webp", "/images/5b5f8b7a-e9ee-418d-80c3-319913ea44e8_2048x1151.jpg"],
+  introGallery: ["/images/images%20(21).jpeg", "/images/images%20(20).jpeg", "/images/1797721299625.jpg"],
+  boatRide: "/images/f6.jpg",
   room: "https://aw-d.tripcdn.com/images/0221g12000bb8uxq0833C_R_960_660_R5_D.jpg",
   roomGallery: [
     "https://aw-d.tripcdn.com/images/0221g12000bb8uxq0833C_R_960_660_R5_D.jpg",

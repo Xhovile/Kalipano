@@ -25,7 +25,7 @@ export const experiences: Experience[] = [
     title: "Boat Rides",
     text: "Take in the calm waters and countryside views from the dam.",
     icon: "boat",
-    image: hotelImages.water,
+    image: hotelImages.boatRide,
     className: "experience-card--water"
   },
   {
@@ -33,7 +33,8 @@ export const experiences: Experience[] = [
     title: "Agri-excursions",
     text: "Explore the countryside and agricultural life connected to this destination.",
     icon: "leaf",
-    image: hotelImages.hero,
+    image: hotelImages.agriExcursions[0],
+    images: hotelImages.agriExcursions,
     className: "experience-card--agri"
   }
 ];
