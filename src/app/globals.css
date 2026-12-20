@@ -3149,3 +3149,24 @@ img {
     transition: none;
   }
 }
+
+
+/* Mobile hero reservation link: remove divider lines and unused strip height. */
+@media (max-width: 760px) {
+  .hero-bottom {
+    display: block;
+    min-height: 0;
+    margin-top: 14px;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .hero-bottom-link {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
