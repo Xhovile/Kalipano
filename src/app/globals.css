@@ -3170,3 +3170,117 @@ img {
     border: 0;
   }
 }
+
+
+/* Gallery cards: show every distinct resort photograph with a clear caption. */
+.gallery-grid {
+  align-items: stretch;
+}
+
+.gallery-item {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(18, 60, 45, 0.1);
+  background: var(--paper);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  transition: transform 420ms ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.035);
+}
+
+.gallery-item figcaption {
+  padding: 11px 13px 13px;
+  color: var(--pine);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Floating return-to-top control shared by public pages. */
+.back-to-top {
+  position: fixed;
+  z-index: 30;
+  right: 24px;
+  bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid rgba(229, 197, 27, 0.9);
+  border-radius: 2px;
+  background: var(--gold);
+  color: var(--pine-deep);
+  box-shadow: 0 8px 24px rgba(4, 24, 16, 0.24);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+  background: var(--gold-soft);
+  box-shadow: 0 11px 28px rgba(4, 24, 16, 0.28);
+}
+
+.back-to-top-arrow {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.footer-careers-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 120px;
+  min-height: 37px;
+  margin-top: 12px;
+  padding: 0 13px;
+  border: 1px solid rgba(242, 217, 75, 0.55);
+  color: var(--gold-soft) !important;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.footer-careers-button:hover {
+  border-color: var(--gold-soft);
+  background: rgba(242, 217, 75, 0.08);
+}
+
+@media (max-width: 760px) {
+  .gallery-item img {
+    height: 170px;
+  }
+
+  .back-to-top {
+    right: 15px;
+    bottom: 16px;
+    min-height: 42px;
+    padding-inline: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item img,
+  .back-to-top {
+    transition: none;
+  }
+}
