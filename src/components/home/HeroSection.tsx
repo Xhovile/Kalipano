@@ -1,5 +1,6 @@
 import { hotel, hotelImages } from "@/data/hotel";
 import Icon from "@/components/shared/Icon";
+import HeroTypewriter from "@/components/shared/HeroTypewriter";
 
 export default function HeroSection() {
   return (
@@ -21,10 +22,7 @@ export default function HeroSection() {
       <div className="hero-content page-width">
         <div className="hero-copy">
           <span className="hero-kicker"><span /> A COUNTRYSIDE RESORT IN DOWA, MALAWI</span>
-          <h1 className="hero-title--brand" aria-label="Experience the best of Kalipano Hotel">
-            <span className="hero-type-line hero-type-line--intro" aria-hidden="true">Experience the best of</span>
-            <span className="hero-type-line hero-type-line--brand" aria-hidden="true"><em>Kalipano Hotel</em></span>
-          </h1>
+          <HeroTypewriter />
           <div className="hero-actions">
             <a className="button button-gold" href="/rooms">
               Discover accommodation <Icon name="arrow" size={17} />
