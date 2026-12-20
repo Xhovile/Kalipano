@@ -2859,8 +2859,12 @@ img {
 }
 
 
-/* Mobile only: overlay the animated hero title in the exact centre of
-   the square video. Desktop title placement remains in the original flow. */
+/* Only the mobile copy is overlaid on the square video.
+   The desktop headline remains in its original .hero-copy position. */
+.hero-mobile-title {
+  display: none;
+}
+
 @media (max-width: 760px) {
   .hero-media-slot {
     position: absolute;
@@ -2873,10 +2877,18 @@ img {
     overflow: hidden;
   }
 
-  .hero-media-slot > .hero-title--brand {
+  .hero-mobile-title {
     position: absolute;
     z-index: 3;
     inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    pointer-events: none;
+  }
+
+  .hero-mobile-title .hero-title--brand {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -2885,30 +2897,32 @@ img {
     height: 100%;
     max-width: none;
     margin: 0;
-    padding: 18px;
+    padding: 0;
     font-size: clamp(28px, 8vw, 39px);
     line-height: 1.12;
     letter-spacing: -0.045em;
     text-align: center;
     text-shadow: 0 3px 20px rgba(0, 0, 0, 0.82), 0 1px 5px rgba(0, 0, 0, 0.9);
-    pointer-events: none;
   }
 
-  .hero-media-slot > .hero-title--brand .hero-type-line {
+  .hero-mobile-title .hero-type-line {
     width: 100%;
     max-width: 100%;
     margin: 0 auto;
     text-align: center;
   }
 
-  .hero-media-slot > .hero-title--brand .hero-type-line--brand em {
+  .hero-mobile-title .hero-type-line--brand em {
     color: var(--gold);
   }
 }
 
 @media (max-width: 380px) {
-  .hero-media-slot > .hero-title--brand {
-    font-size: clamp(26px, 7.6vw, 31px);
+  .hero-mobile-title {
     padding-inline: 12px;
+  }
+
+  .hero-mobile-title .hero-title--brand {
+    font-size: clamp(26px, 7.6vw, 31px);
   }
 }

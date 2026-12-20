@@ -19,12 +19,15 @@ export default function HeroSection() {
         >
           <source src={hotelImages.heroVideo} type="video/mp4" />
         </video>
-        <HeroTypewriter />
+        <div className="hero-mobile-title">
+          <HeroTypewriter />
+        </div>
       </div>
       <div className="hero-shade" />
       <div className="hero-content page-width">
         <div className="hero-copy">
           <span className="hero-kicker"><span /> A COUNTRYSIDE RESORT IN DOWA, MALAWI</span>
+          <HeroTypewriter />
           <div className="hero-actions">
             <a className="button button-gold" href="/rooms">
               Discover accommodation <Icon name="arrow" size={17} />
