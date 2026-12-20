@@ -3284,3 +3284,124 @@ img {
     transition: none;
   }
 }
+
+
+/* Contact page reservation accordion. */
+.contact-reservation-accordion {
+  margin-top: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(18, 60, 45, 0.14);
+  background: var(--paper);
+  box-shadow: 0 14px 34px rgba(27, 43, 31, 0.07);
+}
+
+.contact-reservation-accordion > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 66px;
+  padding: 14px 21px;
+  background: var(--pine);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.contact-reservation-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+.contact-reservation-accordion > summary::marker {
+  content: "";
+}
+
+.contact-reservation-accordion-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(242, 217, 75, 0.75);
+  border-radius: 50%;
+  color: var(--gold-soft);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 180ms ease;
+}
+
+.contact-reservation-accordion[open] .contact-reservation-accordion-icon {
+  transform: rotate(45deg);
+}
+
+.contact-reservation-panel {
+  padding: 25px;
+  background: var(--paper);
+}
+
+.contact-reservation-panel .reservation-form {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.contact-reservation-panel .form-heading {
+  margin-bottom: 17px;
+}
+
+.contact-reservation-accordion > summary:focus-visible {
+  outline: 3px solid var(--gold-soft);
+  outline-offset: -4px;
+}
+
+@media (max-width: 760px) {
+  .contact-reservation-panel {
+    padding: 21px 16px;
+  }
+}
+
+/* Back-to-top is an icon-only circular control. */
+.back-to-top {
+  width: 46px;
+  height: 46px;
+  min-height: 46px;
+  padding: 0;
+  gap: 0;
+  border-radius: 50%;
+}
+
+.back-to-top-arrow {
+  font-size: 25px;
+  line-height: 1;
+}
+
+/* Careers is intentionally visible but unavailable. */
+.footer-careers-button,
+.footer-careers-button:disabled {
+  appearance: none;
+  font: inherit;
+  text-align: left;
+}
+
+.footer-careers-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.footer-careers-button:disabled:hover {
+  border-color: rgba(242, 217, 75, 0.55);
+  background: transparent;
+}
+
+@media (max-width: 760px) {
+  .back-to-top {
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+    padding: 0;
+  }
+}

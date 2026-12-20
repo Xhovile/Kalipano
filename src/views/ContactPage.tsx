@@ -1,4 +1,5 @@
 import InteriorPage from "@/components/shared/InteriorPage";
+import ReservationForm from "@/components/reservations/ReservationForm";
 import { hotel, hotelContact } from "@/data/hotel";
 
 export default function ContactPage() {
@@ -11,6 +12,16 @@ export default function ContactPage() {
         <div className="contact-method"><strong>Reservations hours</strong><span>{hotelContact.hours}</span></div>
         <div className="contact-method"><strong>Location</strong><a href={hotel.mapUrl} target="_blank" rel="noreferrer">{hotel.location}</a></div>
       </div>
+
+      <details className="contact-reservation-accordion">
+        <summary>
+          <span>Make a reservation</span>
+          <span className="contact-reservation-accordion-icon" aria-hidden="true">+</span>
+        </summary>
+        <div className="contact-reservation-panel">
+          <ReservationForm />
+        </div>
+      </details>
     </InteriorPage>
   );
 }

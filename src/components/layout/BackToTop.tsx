@@ -19,9 +19,9 @@ export default function BackToTop() {
       className="back-to-top"
       type="button"
       aria-label="Back to top"
+      title="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
     >
-      <span>Back to top</span>
       <span className="back-to-top-arrow" aria-hidden="true">↑</span>
     </button>
   );
