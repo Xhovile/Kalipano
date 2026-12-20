@@ -2946,58 +2946,54 @@ img {
   margin-bottom: 8px;
 }
 
-.experience-swipe-hint {
+.experience-scroll-track {
   display: none;
 }
 
-/* Dining: combine the photograph and DINE & GATHER content into one
-   photographic feature card. */
+.experience-scroll-progress {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transition: width 120ms linear;
+}
+
+/* Dining: image is the card's visual header; the content stays below it. */
 .dining-section.dining-feature {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 500px;
+  display: block;
   margin-top: 126px;
   margin-bottom: 128px;
   padding: 0;
   overflow: hidden;
-  isolation: isolate;
+  background: var(--paper);
+  border: 1px solid rgba(18, 60, 45, 0.1);
+  box-shadow: 0 18px 48px rgba(27, 43, 31, 0.09);
+}
+
+.dining-feature-image {
+  position: relative;
+  width: 100%;
+  height: clamp(250px, 32vw, 390px);
   background-size: cover;
-  background-position: center;
+  background-position: center 48%;
   background-repeat: no-repeat;
 }
 
-.dining-feature-shade {
+.dining-feature-image::after {
+  content: "";
   position: absolute;
-  z-index: 0;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(7, 34, 25, 0.94) 0%,
-    rgba(7, 34, 25, 0.78) 46%,
-    rgba(7, 34, 25, 0.30) 100%
-  );
-}
-
-.dining-section.dining-feature .dining-copy {
-  position: relative;
-  z-index: 1;
-  width: min(720px, 72%);
-  max-width: 720px;
-  padding: clamp(32px, 5vw, 66px);
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  color: #fff;
+  background: linear-gradient(180deg, rgba(5, 24, 17, 0.05), rgba(5, 24, 17, 0.2));
+  pointer-events: none;
 }
 
 .dining-feature .dining-stamp {
   position: absolute;
   z-index: 1;
-  top: 34px;
-  right: 36px;
+  right: 28px;
+  bottom: 24px;
   padding: 12px 15px;
-  border: 1px solid rgba(242, 217, 75, 0.75);
+  border: 1px solid rgba(242, 217, 75, 0.85);
+  background: rgba(12, 46, 35, 0.72);
   color: var(--gold-soft);
   font-size: 9px;
   font-weight: 700;
@@ -3006,53 +3002,58 @@ img {
   text-align: center;
 }
 
+.dining-section.dining-feature .dining-copy {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  padding: clamp(28px, 4vw, 52px);
+  background: var(--paper);
+  border: 0;
+  box-shadow: none;
+  color: var(--ink);
+}
+
 .dining-section.dining-feature .dining-copy .eyebrow {
-  color: var(--gold-soft);
+  color: #9b7a33;
 }
 
 .dining-section.dining-feature .dining-copy h2 {
-  color: #fff;
-  font-size: clamp(38px, 4.5vw, 56px);
+  color: var(--pine);
+  font-size: clamp(36px, 4.2vw, 52px);
 }
 
 .dining-section.dining-feature .dining-copy h2 em {
-  color: var(--gold-soft);
+  color: #9c854f;
 }
 
 .dining-section.dining-feature .dining-copy > p {
-  max-width: 510px;
-  color: rgba(255, 255, 255, 0.88);
+  max-width: 650px;
+  color: var(--muted);
   font-size: 13px;
 }
 
-.dining-section.dining-feature .feature-line {
-  max-width: 430px;
-  border-top-color: rgba(255, 255, 255, 0.32);
-  border-bottom-color: rgba(255, 255, 255, 0.32);
-}
-
-.dining-section.dining-feature .feature-icon {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--gold-soft);
-}
-
-.dining-section.dining-feature .feature-line strong {
-  color: #fff;
-}
-
-.dining-section.dining-feature .feature-line small {
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.dining-section.dining-feature .text-link--light {
-  color: #fff;
-}
-
-.dining-section.dining-feature .text-link--light span {
-  color: var(--gold-soft);
-}
-
 @media (max-width: 760px) {
+  /* Mobile hero: keep the video/title/actions, remove only the requested
+     secondary link and fact strip, and use a solid green fallback surface. */
+  .hero {
+    background-image: none !important;
+    background-color: var(--pine);
+  }
+
+  .hero::before,
+  .hero::after,
+  .hero-shade {
+    background: none !important;
+  }
+
+  .hero-actions > .text-link--light {
+    display: none;
+  }
+
+  .hero-bottom .hero-fact {
+    display: none;
+  }
+
   .experience-heading-actions {
     align-items: center;
     justify-content: space-between;
@@ -3069,30 +3070,13 @@ img {
     font-size: 11px;
   }
 
-  .experience-swipe-hint {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 9px;
-    margin: -7px 0 13px;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-  }
-
-  .experience-swipe-hint span:last-child {
-    color: var(--gold-soft);
-    font-size: 15px;
-  }
-
   .experience-grid {
     display: flex;
     align-items: stretch;
     gap: 0;
     width: calc(100% + 38px);
     margin-left: -19px;
-    padding: 0 8vw 16px;
+    padding: 0 8vw 14px;
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x mandatory;
@@ -3122,29 +3106,33 @@ img {
     border-right: 0;
   }
 
+  .experience-scroll-track {
+    display: block;
+    width: calc(100% - 16vw);
+    height: 3px;
+    margin: 1px auto 0;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.24);
+  }
+
   .dining-section.dining-feature {
-    display: flex;
     width: min(100% - 38px, 560px);
-    min-height: 500px;
     margin: 80px auto 82px;
-    padding: 0;
+  }
+
+  .dining-feature-image {
+    height: 235px;
     background-position: center;
   }
 
-  .dining-feature-shade {
-    background: linear-gradient(
-      180deg,
-      rgba(7, 34, 25, 0.46) 0%,
-      rgba(7, 34, 25, 0.78) 48%,
-      rgba(7, 34, 25, 0.96) 100%
-    );
+  .dining-feature .dining-stamp {
+    right: 15px;
+    bottom: 15px;
+    font-size: 8px;
   }
 
   .dining-section.dining-feature .dining-copy {
-    width: 100%;
-    max-width: none;
-    align-self: flex-end;
-    padding: 92px 24px 30px;
+    padding: 25px 22px 28px;
   }
 
   .dining-section.dining-feature .dining-copy h2 {
@@ -3154,16 +3142,10 @@ img {
   .dining-section.dining-feature .dining-copy > p {
     font-size: 12px;
   }
-
-  .dining-feature .dining-stamp {
-    top: 18px;
-    right: 18px;
-    font-size: 8px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .experience-grid {
-    scroll-behavior: auto;
+  .experience-scroll-progress {
+    transition: none;
   }
 }

@@ -1,9 +1,21 @@
+"use client";
+
+import { useState } from "react";
 import SectionHeading from "@/components/shared/SectionHeading";
 import Icon from "@/components/shared/Icon";
 import RotatingImages from "@/components/shared/RotatingImages";
 import { experiences } from "@/data/experiences";
 
 export default function ExperiencesSection() {
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  function updateScrollProgress(event: React.UIEvent<HTMLDivElement>) {
+    const element = event.currentTarget;
+    const maxScroll = element.scrollWidth - element.clientWidth;
+    const progress = maxScroll > 0 ? (element.scrollLeft / maxScroll) * 100 : 0;
+    setScrollProgress(progress);
+  }
+
   return (
     <section className="experience-section" id="experiences">
       <div className="page-width">
@@ -19,8 +31,13 @@ export default function ExperiencesSection() {
             <a className="text-link text-link--light" href="/experiences">Explore all experiences <span>↗</span></a>
           </div>
         </div>
-        <p className="experience-swipe-hint"><span>SWIPE TO EXPLORE</span><span aria-hidden="true">→</span></p>
-        <div className="experience-grid" role="region" aria-label="Experiences. Swipe horizontally to explore all three cards." tabIndex={0}>
+        <div
+          className="experience-grid"
+          role="region"
+          aria-label="Experiences. Scroll horizontally to explore all three cards."
+          tabIndex={0}
+          onScroll={updateScrollProgress}
+        >
           {experiences.map((item) => (
             <article className={"experience-card " + item.className} key={item.number}>
               {item.images && item.images.length > 1
@@ -38,6 +55,16 @@ export default function ExperiencesSection() {
               </div>
             </article>
           ))}
+        </div>
+        <div
+          className="experience-scroll-track"
+          role="progressbar"
+          aria-label="Experience cards scroll position"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(scrollProgress)}
+        >
+          <span className="experience-scroll-progress" style={{ width: `${scrollProgress}%` }} />
         </div>
       </div>
     </section>
