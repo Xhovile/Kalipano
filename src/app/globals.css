@@ -3463,3 +3463,20 @@ img {
     background: var(--gold);
   }
 }
+
+
+/* Mobile menu trigger: pine-green button with gold menu/close strokes. */
+@media (max-width: 760px) {
+  .site-header .menu-toggle {
+    border-color: var(--pine);
+    background: var(--pine);
+    color: var(--gold);
+  }
+
+  .site-header .menu-toggle:hover,
+  .site-header .menu-toggle:focus-visible {
+    border-color: var(--pine);
+    background: var(--pine-deep);
+    color: var(--gold-soft);
+  }
+}
