@@ -2500,9 +2500,8 @@ img {
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
 }
 
-/* Mobile hero: keep the 1200x700 video at its landscape ratio.
-   The image remains the full-bleed background; the video sits between
-   the header edge and the statistics divider. */
+/* Mobile hero: landscape video is contained only in the middle zone.
+   Header is 75px high; statistics strip begins 145px above the hero bottom. */
 @media (max-width: 760px) {
   .hero {
     min-height: 730px;
@@ -2516,8 +2515,12 @@ img {
 
   .hero::before {
     z-index: 0;
-    background:
-      linear-gradient(180deg, rgba(5, 27, 20, 0.52) 0%, rgba(5, 27, 20, 0.28) 46%, rgba(5, 27, 20, 0.72) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(5, 27, 20, 0.52) 0%,
+      rgba(5, 27, 20, 0.30) 48%,
+      rgba(5, 27, 20, 0.72) 100%
+    );
   }
 
   .hero::after,
@@ -2525,25 +2528,37 @@ img {
     z-index: 0;
   }
 
-  .hero-video {
+  /* This slot starts directly below the mobile header and ends directly
+     above the statistics strip. The video cannot cross either boundary. */
+  .hero-media-slot {
     position: absolute;
+    z-index: 1;
+    top: 75px;
+    right: 0;
+    bottom: 145px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-media-slot .hero-video {
+    position: relative;
     inset: auto;
-    top: calc(50% - 35px);
-    left: 50%;
-    right: auto;
-    bottom: auto;
-    width: calc(100% - 30px);
-    max-width: 520px;
+    display: block;
+    width: min(calc(100% - 30px), 520px);
+    max-width: 100%;
     height: auto;
     aspect-ratio: 12 / 7;
-    transform: translate(-50%, -50%);
     object-fit: cover;
     object-position: center;
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    transform: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 2px;
     box-shadow: 0 14px 38px rgba(0, 0, 0, 0.32);
-    filter: brightness(0.78);
-    z-index: 1;
+    filter: brightness(0.82);
   }
 
   .hero-content {
@@ -2559,7 +2574,7 @@ img {
 
   .hero-copy {
     position: relative;
-    z-index: 3;
+    z-index: 2;
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
@@ -2622,7 +2637,7 @@ img {
 }
 
 @media (max-width: 380px) {
-  .hero-video {
+  .hero-media-slot .hero-video {
     width: calc(100% - 26px);
   }
 
