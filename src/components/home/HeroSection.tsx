@@ -4,6 +4,19 @@ import Icon from "@/components/shared/Icon";
 export default function HeroSection() {
   return (
     <section className="hero" id="home" style={{ backgroundImage: "url(" + hotelImages.hero + ")" }}>
+      <video
+        className="hero-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster={hotelImages.hero}
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        <source src={hotelImages.heroVideo} type="video/mp4" />
+      </video>
       <div className="hero-shade" />
       <div className="hero-content page-width">
         <div className="hero-copy">
