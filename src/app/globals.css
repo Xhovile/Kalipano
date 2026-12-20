@@ -2255,23 +2255,31 @@ img {
   }
 
   .hero::before {
-    z-index: 0;
-    background: linear-gradient(180deg, rgba(5, 27, 20, 0.48), rgba(5, 27, 20, 0.62));
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(5, 27, 20, 0.56) 0%,
+      rgba(5, 27, 20, 0.28) 45%,
+      rgba(5, 27, 20, 0.68) 100%
+    );
+  }
+
+  .hero::after,
+  .hero-shade {
+    z-index: 1;
   }
 
   .hero-video {
-    inset: auto;
-    top: 50%;
-    left: 50%;
-    width: min(76vw, 370px);
-    height: auto;
-    aspect-ratio: 4 / 5;
-    transform: translate(-50%, -50%);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    transform: none;
     object-fit: cover;
-    object-position: center;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 3px;
-    box-shadow: 0 20px 64px rgba(0, 0, 0, 0.42);
+    object-position: 54% center;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .hero-content {
@@ -2426,5 +2434,40 @@ img {
   .hero-typewriter-cursor {
     display: none;
     animation: none;
+  }
+}
+
+
+/* Mobile hero: full-bleed video, no inset media card */
+@media (max-width: 760px) {
+  .hero {
+    background-image: url("https://www.austinmadinga.com/storage/2024/01/Kalipano-Hotel-1024x575.jpg") !important;
+    background-size: cover;
+    background-position: 54% center;
+  }
+
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 54% center;
+  }
+
+  .hero-content {
+    z-index: 2;
+  }
+
+  .hero-copy,
+  .hero-bottom {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero h1.hero-title--brand {
+    max-width: 100%;
+    text-shadow: 0 3px 20px rgba(0, 0, 0, 0.72), 0 1px 4px rgba(0, 0, 0, 0.8);
   }
 }
