@@ -1815,3 +1815,37 @@ img {
 }
 
 .reservation-admin-edit input[type="number"] { min-height:40px; padding:8px 10px; border:1px solid #dedbd0; background:#fffefa; color:var(--ink); font:inherit; font-size:12px; }
+
+
+/* Kalipano identity */
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid rgba(18, 60, 45, 0.08);
+  border-radius: 3px;
+}
+
+.footer-brand .brand-mark {
+  width: 45px;
+  height: 45px;
+  flex-basis: 45px;
+}
+
+.reservation-admin-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.reservation-admin-brand .brand,
+.reservation-admin-login-card > .brand {
+  color: var(--pine);
+}
+
+.reservation-admin-login-card > .brand {
+  margin-bottom: 12px;
+}

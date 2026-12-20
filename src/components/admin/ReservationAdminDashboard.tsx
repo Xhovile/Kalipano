@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import Brand from "@/components/layout/Brand";
 import { ROOM_TYPE_LABELS, RESERVATION_STATUSES, type AssignedRoomType, type RequestedRoomType, type ReservationStatus } from "@/modules/reservations/reservation.types";
 
 type ReservationRecord = {
@@ -105,7 +106,7 @@ export default function ReservationAdminDashboard() {
     return (
       <div className="reservation-admin-login">
         <form className="reservation-admin-login-card" onSubmit={login}>
-          <span className="eyebrow">KALIPANO HOTEL</span>
+          <Brand />
           <h1>Reservations management</h1>
           <p>Sign in to manage guest enquiries and confirmed reservations.</p>
           <label htmlFor="admin-password">Administrator password</label>
@@ -121,7 +122,7 @@ export default function ReservationAdminDashboard() {
   return (
     <div className="reservation-admin">
       <header className="reservation-admin-header">
-        <div><span className="eyebrow">KALIPANO HOTEL</span><h1>Reservations</h1></div>
+        <div className="reservation-admin-brand"><Brand /><h1>Reservations</h1></div>
         <button type="button" className="admin-logout" onClick={logout}>Sign out</button>
       </header>
       <div className="reservation-admin-stats">
