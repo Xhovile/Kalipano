@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type UIEvent } from "react";
 import SectionHeading from "@/components/shared/SectionHeading";
 import Icon from "@/components/shared/Icon";
 import RotatingImages from "@/components/shared/RotatingImages";
@@ -9,7 +9,7 @@ import { experiences } from "@/data/experiences";
 export default function ExperiencesSection() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  function updateScrollProgress(event: React.UIEvent<HTMLDivElement>) {
+  function updateScrollProgress(event: UIEvent<HTMLDivElement>) {
     const element = event.currentTarget;
     const maxScroll = element.scrollWidth - element.clientWidth;
     const progress = maxScroll > 0 ? (element.scrollLeft / maxScroll) * 100 : 0;
