@@ -21,9 +21,9 @@ export default function HeroSection() {
       <div className="hero-content page-width">
         <div className="hero-copy">
           <span className="hero-kicker"><span /> A COUNTRYSIDE RESORT IN DOWA, MALAWI</span>
-          <h1 className="hero-title--brand">
-            <span>Experience the best of</span>
-            <span><em>Kalipano Hotel</em></span>
+          <h1 className="hero-title--brand" aria-label="Experience the best of Kalipano Hotel">
+            <span className="hero-type-line hero-type-line--intro" aria-hidden="true">Experience the best of</span>
+            <span className="hero-type-line hero-type-line--brand" aria-hidden="true"><em>Kalipano Hotel</em></span>
           </h1>
           <div className="hero-actions">
             <a className="button button-gold" href="/rooms">

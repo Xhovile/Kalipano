@@ -9,7 +9,7 @@ export default function IntroSection() {
         <span className="intro-mark-line" />
         <small>THE ART OF<br />SLOWING DOWN</small>
       </div>
-      <div className="intro-copy">
+      <div className="intro-copy intro-copy-card">
         <span className="eyebrow">WELCOME TO KALIPANO</span>
         <h2>A little further from the rush.<br /><em>A little closer to what matters.</em></h2>
         <p>Set in the heart of Dowa, Kalipano brings together countryside calm and the simple pleasure of time well spent. Come for a restful stay, a waterside experience or a gathering with room to breathe.</p>
