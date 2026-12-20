@@ -2,25 +2,27 @@
 
 import { useEffect, useState } from "react";
 
-const lines = [
-  ["Experience", "the", "best", "of"],
-  ["Kalipano", "Hotel"]
+const chunks = [
+  { text: "Experience", line: 0, accent: false },
+  { text: "the best of", line: 0, accent: false },
+  { text: "Kalipano", line: 1, accent: true },
+  { text: "Hotel", line: 1, accent: true }
 ];
-const words = lines.flat();
+
 const typingSpeedMs = 68;
-const wordPauseMs = 2000;
+const pauseAfterChunkMs = 2000;
 
 type TypewriterState = {
-  activeWord: number;
-  completedWords: number;
+  activeChunk: number;
+  completedChunks: number;
   currentText: string;
   finished: boolean;
 };
 
 export default function HeroTypewriter() {
   const [state, setState] = useState<TypewriterState>({
-    activeWord: 0,
-    completedWords: 0,
+    activeChunk: 0,
+    completedChunks: 0,
     currentText: "",
     finished: false
   });
@@ -28,101 +30,95 @@ export default function HeroTypewriter() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setState({
-        activeWord: words.length,
-        completedWords: words.length,
+        activeChunk: chunks.length,
+        completedChunks: chunks.length,
         currentText: "",
         finished: true
       });
       return;
     }
 
-    let activeWord = 0;
+    let activeChunk = 0;
     let character = 0;
-    let timeoutId: number;
+    let timeoutId = 0;
 
     const typeCharacter = () => {
-      const currentWord = words[activeWord];
+      const currentChunk = chunks[activeChunk];
 
-      if (character < currentWord.length) {
+      if (character < currentChunk.text.length) {
         character += 1;
         setState({
-          activeWord,
-          completedWords: activeWord,
-          currentText: currentWord.slice(0, character),
+          activeChunk,
+          completedChunks: activeChunk,
+          currentText: currentChunk.text.slice(0, character),
           finished: false
         });
-        timeoutId = window.setTimeout(typeCharacter, 68);
+        timeoutId = window.setTimeout(typeCharacter, typingSpeedMs);
         return;
       }
 
       setState({
-        activeWord,
-        completedWords: activeWord + 1,
-        currentText: currentWord,
+        activeChunk,
+        completedChunks: activeChunk + 1,
+        currentText: currentChunk.text,
         finished: false
       });
 
       timeoutId = window.setTimeout(() => {
-        if (activeWord === words.length - 1) {
+        if (activeChunk === chunks.length - 1) {
           setState({
-            activeWord: words.length,
-            completedWords: words.length,
+            activeChunk: chunks.length,
+            completedChunks: chunks.length,
             currentText: "",
             finished: true
           });
           return;
         }
 
-        activeWord += 1;
+        activeChunk += 1;
         character = 0;
         setState({
-          activeWord,
-          completedWords: activeWord,
+          activeChunk,
+          completedChunks: activeChunk,
           currentText: "",
           finished: false
         });
         typeCharacter();
-      }, 2000);
+      }, pauseAfterChunkMs);
     };
 
     typeCharacter();
     return () => window.clearTimeout(timeoutId);
   }, []);
 
-  let wordOffset = 0;
-
   return (
     <h1 className="hero-title--brand" aria-label="Experience the best of Kalipano Hotel">
-      {lines.map((line, lineIndex) => {
-        const lineOffset = wordOffset;
-        wordOffset += line.length;
+      {[0, 1].map((line) => (
+        <span
+          className={line === 0 ? "hero-type-line hero-type-line--intro" : "hero-type-line hero-type-line--brand"}
+          key={line}
+          aria-hidden="true"
+        >
+          {chunks.map((chunk, index) => {
+            if (chunk.line !== line) return null;
 
-        return (
-          <span
-            className={lineIndex === 0 ? "hero-type-line hero-type-line--intro" : "hero-type-line hero-type-line--brand"}
-            key={lineIndex}
-            aria-hidden="true"
-          >
-            {line.map((word, wordIndex) => {
-              const globalIndex = lineOffset + wordIndex;
-              const text = globalIndex < state.completedWords
-                ? word
-                : globalIndex === state.activeWord
-                  ? state.currentText
-                  : "";
-              const showCursor = globalIndex === state.activeWord && !state.finished;
+            const text = index < state.completedChunks
+              ? chunk.text
+              : index === state.activeChunk
+                ? state.currentText
+                : "";
+            const showCursor = index === state.activeChunk && !state.finished;
 
-              return (
-                <span className="hero-type-word" key={word}>
-                  {lineIndex === 1 ? <em>{text}</em> : text}
-                  {showCursor ? <span className="hero-typewriter-cursor" /> : null}
-                  {wordIndex < line.length - 1 ? " " : ""}
-                </span>
-              );
-            })}
-          </span>
-        );
-      })}
+            return (
+              <span className="hero-type-word" key={chunk.text}>
+                {chunk.accent ? <em>{text}</em> : text}
+                {showCursor ? <span className="hero-typewriter-cursor" /> : null}
+                {index < chunks.length - 1 && chunks[index + 1]?.line === line ? " " : ""}
+              </span>
+            );
+          })}
+        </span>
+      ))}
     </h1>
   );
 }
