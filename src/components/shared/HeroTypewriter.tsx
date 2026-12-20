@@ -38,7 +38,7 @@ export default function HeroTypewriter() {
 
     let activeWord = 0;
     let character = 0;
-    let timeoutId: ReturnType<typeof window.setTimeout>;
+    let timeoutId: number;
 
     const typeCharacter = () => {
       const currentWord = words[activeWord];
