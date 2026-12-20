@@ -3480,3 +3480,15 @@ img {
     color: var(--gold-soft);
   }
 }
+
+
+/* Final border colours requested for floating and mobile header controls. */
+.back-to-top {
+  border: 1px solid var(--pine);
+}
+
+@media (max-width: 760px) {
+  .site-header .menu-toggle {
+    border: 1px solid var(--gold);
+  }
+}
