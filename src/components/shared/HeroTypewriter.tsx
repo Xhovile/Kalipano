@@ -10,7 +10,7 @@ const chunks = [
 
 const typingSpeedMs = 68;
 const pauseAfterChunkMs = 2000;
-const displayDurationMs = 15000;
+const displayDurationMs = 10000;
 
 type TypewriterState = {
   activeChunk: number;
