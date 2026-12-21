@@ -10,6 +10,7 @@ const chunks = [
 
 const typingSpeedMs = 68;
 const pauseAfterChunkMs = 2000;
+const displayDurationMs = 15000;
 
 type TypewriterState = {
   activeChunk: number;
@@ -25,8 +26,12 @@ export default function HeroTypewriter() {
     currentText: "",
     finished: false
   });
+  const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
+    let timeoutId = 0;
+    let hideTimeoutId = 0;
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setState({
         activeChunk: chunks.length,
@@ -34,12 +39,15 @@ export default function HeroTypewriter() {
         currentText: "",
         finished: true
       });
-      return;
+      hideTimeoutId = window.setTimeout(() => {
+        setIsVisible(false);
+      }, displayDurationMs);
+
+      return () => window.clearTimeout(hideTimeoutId);
     }
 
     let activeChunk = 0;
     let character = 0;
-    let timeoutId = 0;
 
     const typeCharacter = () => {
       const currentChunk = chunks[activeChunk];
@@ -62,6 +70,12 @@ export default function HeroTypewriter() {
         currentText: currentChunk.text,
         finished: false
       });
+
+      if (activeChunk === chunks.length - 1) {
+        hideTimeoutId = window.setTimeout(() => {
+          setIsVisible(false);
+        }, displayDurationMs);
+      }
 
       timeoutId = window.setTimeout(() => {
         if (activeChunk === chunks.length - 1) {
@@ -87,11 +101,18 @@ export default function HeroTypewriter() {
     };
 
     typeCharacter();
-    return () => window.clearTimeout(timeoutId);
+    return () => {
+      window.clearTimeout(timeoutId);
+      window.clearTimeout(hideTimeoutId);
+    };
   }, []);
 
   return (
-    <h1 className="hero-title--brand" aria-label="Experience the best of Kalipano Hotel">
+    <h1
+      className={`hero-title--brand${isVisible ? "" : " is-hidden"}`}
+      aria-label="Experience the best of Kalipano Hotel"
+      aria-hidden={!isVisible}
+    >
       {[0, 1].map((line) => (
         <span
           className={line === 0 ? "hero-type-line hero-type-line--intro" : "hero-type-line hero-type-line--brand"}
