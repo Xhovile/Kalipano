@@ -5,8 +5,7 @@ import { useEffect, useState } from "react";
 const chunks = [
   { text: "Experience", line: 0, accent: false },
   { text: "the best of", line: 0, accent: false },
-  { text: "Kalipano", line: 1, accent: true },
-  { text: "Hotel", line: 1, accent: true }
+  { text: "Kalipano Hotel", line: 1, accent: true }
 ];
 
 const typingSpeedMs = 68;
