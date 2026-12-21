@@ -3646,3 +3646,53 @@ img {
   }
 }
 
+/* Desktop hero: keep the headline centred and anchor the supporting copy above the stats. */
+@media (min-width: 761px) {
+  .hero .hero-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    align-items: center;
+    justify-items: start;
+    width: 100%;
+    max-width: none;
+    text-align: left;
+  }
+
+  .hero .hero-copy > .hero-title--brand {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    align-self: center;
+  }
+
+  .hero .hero-copy > .hero-kicker {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    justify-content: flex-start;
+    margin: 0 0 10px;
+    text-align: left;
+  }
+
+  .hero .hero-copy > .hero-actions {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+    justify-content: flex-start;
+    gap: 28px;
+    margin-top: 0;
+  }
+
+  .hero .hero-bottom {
+    margin-top: 14px;
+  }
+}
+
+/* The countryside-resort kicker is a desktop-only supporting line. */
+@media (max-width: 760px) {
+  .hero .hero-copy > .hero-kicker {
+    display: none;
+  }
+}
+
